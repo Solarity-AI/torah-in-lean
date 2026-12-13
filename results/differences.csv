@@ -1,0 +1,15 @@
+topic,case,plain or twoShares,mishnah or twoThirds
+order,sons=0 daughters=0 father=1 brothers=0 fathersBrothers=0,kinsman,father
+order,sons=0 daughters=0 father=1 brothers=0 fathersBrothers=1,fathersBrothers,father
+order,sons=0 daughters=0 father=1 brothers=1 fathersBrothers=0,brothers,father
+order,sons=0 daughters=0 father=1 brothers=1 fathersBrothers=1,brothers,father
+double portion,sons=3,2/4,2/3
+double portion,sons=4,2/5,2/3
+double portion,sons=5,2/6,2/3
+double portion,sons=6,2/7,2/3
+double portion,sons=7,2/8,2/3
+double portion,sons=8,2/9,2/3
+double portion,sons=9,2/10,2/3
+double portion,sons=10,2/11,2/3
+double portion,sons=11,2/12,2/3
+double portion,sons=12,2/13,2/3

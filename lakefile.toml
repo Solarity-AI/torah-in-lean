@@ -1,0 +1,9 @@
+name = "torah-in-lean"
+defaultTargets = ["TorahLean", "export"]
+
+[[lean_lib]]
+name = "TorahLean"
+
+[[lean_exe]]
+name = "export"
+root = "Export"
