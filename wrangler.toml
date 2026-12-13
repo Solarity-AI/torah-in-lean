@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+# SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
+# Serves docs/ at https://torah-in-lean.solarityai.com (Cloudflare Workers static assets).
+name = "torah-in-lean"
+account_id = "effcfba9f3445313159ba1029e33a8a5"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./docs"
+
+[[routes]]
+pattern = "torah-in-lean.solarityai.com"
+custom_domain = true
