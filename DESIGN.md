@@ -37,4 +37,6 @@ Rules:
 
 - The draft note ("Draft, not yet checked by scholars") stays visible in the header until a scholar review is recorded.
 
+- Data pages: a page whose list or table can grow past about 20 items ships with every data operation that fits its data: search, filters, sorting, grouping, paging or "show more", a count ("12 of 340"), bulk actions and filter state kept in the address; check this whenever such a page is built or changed.
+
 - Check every change at 360, 1536 and 2560 px.
