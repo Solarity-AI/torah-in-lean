@@ -89,5 +89,5 @@ footer { margin-top: var(--section); padding-top: 20px; border-top: 1px solid va
   .stack thead { display: none; }
   .stack tr { display: grid; padding: 10px 0; border-bottom: 1px solid var(--line); }
   .stack td { border: 0; padding: 3px 0; overflow-wrap: anywhere; }
-  .stack td::before { content: attr(data-label); display: block; color: var(--gold); font-weight: 700; }
+  .stack td::before { content: attr(data-label) ": "; color: var(--gold); font-weight: 700; }
 }
