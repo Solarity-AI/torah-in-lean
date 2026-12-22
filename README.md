@@ -6,27 +6,56 @@
 ![~1,600 lines of code](.github/badges/lines-of-code.svg)
 <!-- solarity-loc:end -->
 
-The Torah's inheritance law, written in Lean 4: the order of heirs (Numbers 27:8–11), heiresses who marry within the tribe (Numbers 36:6–9) and the firstborn's double portion (Deuteronomy 21:15–17).
+**Live site: https://solarity-ai.github.io/torah-in-lean/**
 
-Lean proves that for every family, with any number of heirs, the verses name exactly 1 class of heirs and the shares add up to the whole estate.
+The Torah in Hebrew and English, pinned unchanged, with facts that Lean 4 (a proof language in which a machine checks every step) proves about its festival calendar, its 613 counted commandments and its inheritance law. Beside them, 47 cited readings from rabbinic sources, Maimonides and Nachmanides on 7 topics.
 
-Website: https://torah-in-lean.solarityai.com
+> ⚠ **Draft, not yet checked by scholars.** Readings are paraphrases of their sources, shown with no verdict. Do not use the inheritance page to divide a real estate.
 
-> ⚠ **Draft, not yet checked by scholars.** Where traditions read the verses differently, both readings are encoded side by side, with no verdict. Do not use it to divide a real estate.
+## Start
 
-## What Lean checks, and what it does not
+```sh
+git clone https://github.com/Solarity-AI/torah-in-lean && cd torah-in-lean && bash start.sh
+```
 
-| Lean checks | Lean does not check |
+It builds the proofs and runs every check. `bash start.sh --serve` also shows the site at http://localhost:8000. You need git, Python 3.9 or newer, and Lean ([elan](https://github.com/leanprover/elan); `start.sh` prints the install line when it is missing).
+
+## The 3 headline proofs
+
+1. **The year.** In the fixed Hebrew calendar a year has 353, 354, 355, 383, 384 or 385 days and no other length, in every year from 2 on. [Hebrew.lean](Scripture/Calendar/Hebrew.lean)
+
+2. **The festivals.** The New Year never falls on a Sunday, a Wednesday or a Friday; the Day of Atonement, Booths, Passover and Weeks have such weekdays too. [Festivals.lean](TorahLean/Festivals.lean)
+
+3. **The 613 commandments.** Maimonides' list has 248 positive and 365 negative entries, and the changes Nachmanides makes to it come to 248 and 365 again. [Commandments.lean](TorahLean/Commandments.lean)
+
+## What is proven, and what is not
+
+<!-- claims:start -->
+| Claim | Theorem | File |
+| --- | --- | --- |
+| In the fixed Hebrew calendar every year from 2 on has 353, 354 or 355 days, or 383, 384 or 385 in a leap year | `year_lengths` | [TorahLean/Festivals.lean](TorahLean/Festivals.lean) |
+| In the same calendar the New Year never falls on a Sunday, Wednesday or Friday, and the other festivals of Leviticus 23 have weekdays they never fall on | `festival_weekdays` | [TorahLean/Festivals.lean](TorahLean/Festivals.lean) |
+| Maimonides' list has 248 positive and 365 negative commandments, 613 together | `maimonides_total` | [TorahLean/Commandments.lean](TorahLean/Commandments.lean) |
+| Nachmanides' sum, as he states it, also comes to 248, 365 and 613, with other entries | `nachmanides_total` | [TorahLean/Commandments.lean](TorahLean/Commandments.lean) |
+
+| Not proven | Why |
 | --- | --- |
-| That this written-down reading always works | The Torah itself |
-| That exactly 1 class is named and the shares add up | Which tradition's reading is right |
-| That the worked cases come out as described | Heirs beyond these classes, wills, gifts, debts, a widow's claims |
+| Which list of the 613 is right | Both are shown; Lean checks the counting only |
+| That the 613 titles match the 2 books | They are short labels of our own, with a verse where the book names 1, and wait for a 2nd reader |
+| Why Nachmanides counts 16 forgotten positive commandments | The printed essay on them has 17 sections; his sum is used as he states it |
+| Every item of Nachmanides' negative sum | The 7 by which the count fell short and 2 entries on idolatry are numbers in his text, not a list |
+| That the fixed calendar was used in every century | Lean proves what the rules give; history says since when they were used |
+| Which school reads the text rightly | Readings are shown side by side, with no verdict |
+| That a paraphrase matches its source | Lean cannot read the source; each reading links to it and waits for a 2nd reader |
 
-A difference between 2 readings is shown as a difference between readings, with its source.
+All 14 claims with their proofs: [docs/what-is-proven.md](docs/what-is-proven.md).
+<!-- claims:end -->
 
-It is never called an error in the Torah.
+## The inheritance law
 
-## The readings encoded
+A page of its own shows who inherits by Numbers 27:8–11, Numbers 36:6–9 and Deuteronomy 21:15–17: [the inheritance calculator](https://solarity-ai.github.io/torah-in-lean/inheritance/).
+
+### The readings encoded
 
 | Question | Reading A | Reading B |
 | --- | --- | --- |
@@ -35,7 +64,7 @@ It is never called an error in the Torah.
 
 Other readings are noted, not encoded: Numbers 36 as binding only its own generation (Talmud Ta'anit 30b, Bava Batra 120a), a husband inheriting his wife (Mishnah Bava Batra 8:1), and Christian views of these laws (for example the Westminster Confession 19.4). Sources and links: [data/SOURCES.md](data/SOURCES.md).
 
-## What is proved
+### What is proved there
 
 | Result | Where |
 | --- | --- |
@@ -56,26 +85,20 @@ The model's 1 assumption: when the order reaches the nearest kinsman of 27:11, a
 
 The verse text is JPS 1917 and the World English Bible, both public domain, SHA-256 pinned; `tools/check_quotes.py` fails the build on any quote that is not verse text.
 
-## Build
+Not covered yet: grandparents and the line beyond the father in the Mishnah's order, and a son's line split among his heirs.
 
-```
-lake build                    # checks every proof
-bash tools/export_site.sh     # docs/cases.json, docs/verses.json and results/differences.csv, from the proved code
-bash tools/ci.sh              # hashes, generated files, export, text round trip, quotes, wording lint, audit
-python3 tools/fetch_verses.py # downloads the verse text again (needs the network)
-```
+## Where things are
 
-Toolchain: `leanprover/lean4:v4.35.0` (see `lean-toolchain`).
+| Part | Where |
+| --- | --- |
+| The pinned texts, their hashes and licenses | [data/SOURCES.md](data/SOURCES.md) |
+| The readings | [data/readings](data/readings) |
+| The 2 lists of commandments | [data/commandments](data/commandments) |
+| The proofs | [TorahLean](TorahLean), [Scripture/Calendar](Scripture/Calendar) |
+| The checks CI runs | [tools/ci.sh](tools/ci.sh), [tools/ci.d](tools/ci.d) |
+| The site | [docs](docs), served by GitHub Pages |
 
-The site is served from `docs/` by a Cloudflare Worker (`wrangler.toml`): `npx wrangler@4 deploy`.
-
-Design: [DESIGN.md](DESIGN.md). Plan: [PLAN.md](PLAN.md).
-
-## Coming next
-
-Grandparents and the line beyond the father in the Mishnah's order, a son's line split among his heirs, and the Hebrew text.
-
-A sibling of [Quran in Lean](https://github.com/Solarity-AI/quran-in-lean). Inspired by [lean-us-law](https://github.com/lexifina/lean-us-law).
+The shared parts come from [scripture-in-lean-template](https://github.com/Solarity-AI/scripture-in-lean-template).
 
 ## License
 

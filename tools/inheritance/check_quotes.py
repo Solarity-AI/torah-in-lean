@@ -7,14 +7,14 @@ Checked places: quotes in Lean comments, and curly-quoted text (“…”) in th
 and the HTML pages. Each quote must be a substring of 1 verse in data/verses/ (JPS 1917 or WEB), after white space
 is collapsed (letter case is ignored, so a quote may start mid-sentence). A quote may skip words with "..." or "…": each piece is checked on its own.
 
-  python3 tools/check_quotes.py
+  python3 tools/inheritance/check_quotes.py
 """
 import re
 import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 GENERATED = {"TorahLean/Text/Verses.lean", "Export.lean"}
 MIN = 20
 

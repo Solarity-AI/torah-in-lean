@@ -1,36 +1,27 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
 # SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
-"""Text round trip: the verses the Lean code exports (docs/verses.json) equal the pinned files, byte for byte.
+"""Round trip: the verses Lean holds must equal the pinned files, byte for byte.
 
-  python3 tools/check_text.py
+  python3 tools/check_text.py   # after `lake build`
 """
-import json
+import subprocess
 import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-BOOK = {"Num": "Numbers", "Deut": "Deuteronomy", "2Kgs": "2 Kings", "Zech": "Zechariah"}
-
-
-def read(name):
-    out = []
-    for line in (ROOT / "data" / "verses" / name).read_text(encoding="utf-8").splitlines():
-        b, c, v, t = line.split("\t")
-        out.append((f"{BOOK[b]} {c}:{v}", t))
-    return out
+from config import CONFIG, ROOT, TEXT
 
 
 def main() -> int:
-    got = json.loads((ROOT / "docs" / "verses.json").read_text(encoding="utf-8"))
-    jps, web = read("jps1917.tsv"), read("web.tsv")
-    want = [{"ref": r, "jps": j, "web": w} for (r, j), (_, w) in zip(jps, web)]
-    if got == want:
-        print(f"✅ text round trip: {len(got)} verses in docs/verses.json equal data/verses/ in both translations")
-        return 0
-    bad = [w["ref"] for g, w in zip(got, want) if g != w] or ["(different verse count)"]
-    print("❌ text round trip differs at:", ", ".join(bad[:10]))
-    return 1
+    bad = 0
+    for t in CONFIG["texts"]:
+        got = subprocess.run(["lake", "exe", "scripture", "text", t["id"]], cwd=ROOT,
+                             capture_output=True, check=True).stdout
+        raw = (TEXT / f"{t['id']}.tsv").read_bytes()
+        want = b"".join(l + b"\n" for l in raw.split(b"\n") if l and not l.startswith(b"#"))
+        ok = got == want
+        bad += not ok
+        print("✅" if ok else "❌", f"{t['id']}: {got.count(10)} lines in Lean, {want.count(10)} in the pinned file")
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":

@@ -1,0 +1,373 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com> -->
+<!-- SPDX-License-Identifier: LicenseRef-Solarity-AI-Use -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torah in Lean · The order of heirs, checked by a proof assistant</title>
+<meta name="description" content="The Torah's inheritance law (Numbers 27:8–11, Numbers 36:6–9, Deuteronomy 21:15–17), written in Lean 4 and proved to always name exactly 1 class of heirs and divide the whole estate.">
+<meta name="theme-color" content="#0b1f1a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg1: #0b1f1a; --bg2: #0f2e26; --bg3: #14302a;
+    --panel: rgba(14, 44, 36, .80); --panel2: rgba(20, 52, 40, .74);
+    --amber: #F2C57C; --sky: #8ecae6; --olive: #b5d99c; --apricot: #f4a261; --mint: #7ee0b5;
+    --text: #edf3ee; --muted: #b3cbbf; --line: rgba(242, 197, 124, .24);
+    --r: 22px; --small: 15px;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg1); overflow-x: clip; }
+  body {
+    margin: 0; color: var(--text);
+    font: 17px/1.65 Figtree, "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(1100px 700px at 12% -8%, #1d4a3a 0%, transparent 60%),
+                radial-gradient(900px 600px at 100% 18%, #234a33 0%, transparent 55%),
+                linear-gradient(165deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+    background-attachment: fixed; min-height: 100vh;
+  }
+  h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; letter-spacing: -.01em; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 56px 32px 104px; }
+  header { margin-bottom: 40px; }
+  .emblem { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center;
+    background: #0b1f1a; border: 1px solid var(--line); padding: 8px; margin-bottom: 28px; }
+  h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.08; margin: 0 0 20px; max-width: 920px; }
+  h1 span { color: var(--amber); }
+  .lead { font-size: 19px; color: var(--muted); max-width: 780px; margin: 0; }
+  .draft { display: inline-flex; gap: 10px; align-items: center; margin-top: 24px; padding: 10px 18px;
+    border-radius: 14px; background: rgba(244, 162, 97, .14); color: var(--apricot); font-weight: 600; font-size: var(--small); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin-top: 40px; }
+  .stat { padding: 24px 26px; border-radius: 18px; background: linear-gradient(150deg, #17473a, #1b3d2c); border: 1px solid var(--line); }
+  .stat b { display: block; font-size: 40px; line-height: 1.1; color: var(--amber); font-weight: 800; }
+  .stat span { color: #c3d6cc; font-size: 16px; }
+  section { margin-top: 72px; }
+  h2 { font-size: 30px; margin: 0 0 22px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 36px; }
+  .panel.alt { background: var(--panel2); }
+  .calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 44px; }
+  .calc > *, .fields > *, .stats > *, .tiles > * { min-width: 0; }
+  .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; align-content: start; align-items: end; }
+  label, .lbl { display: block; font-size: 14px; color: var(--muted); margin-bottom: 8px; letter-spacing: .02em; }
+  select { width: 100%; padding: 12px 14px; border-radius: 12px; font: inherit; font-size: 16px; color: var(--text);
+    background: #123b30; border: 1px solid rgba(142, 202, 230, .32); }
+  select:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .toggles { grid-column: 1 / -1; display: grid; gap: 16px; margin-top: 8px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 8px; }
+  .seg button { flex: 1 1 140px; padding: 11px 12px; min-width: 0; border-radius: 999px; border: 1px solid var(--line);
+    background: transparent; color: var(--text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: rgba(242, 197, 124, .16); border-color: var(--amber); color: var(--amber); }
+  .ladder { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .ladder li { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 18px;
+    border-radius: 14px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03); color: var(--muted); }
+  .ladder li .n { font-weight: 800; width: 28px; color: rgba(237,243,238,.45); }
+  .ladder li .who { flex: 1; font-weight: 600; }
+  .ladder li .ref { font-size: 14px; white-space: nowrap; }
+  .ladder li.skip .who { text-decoration: line-through; text-decoration-color: rgba(168,194,182,.5); }
+  .ladder li.lit { background: linear-gradient(120deg, rgba(242,197,124,.22), rgba(242,197,124,.08));
+    border-color: var(--amber); color: var(--text); box-shadow: 0 6px 28px rgba(242,197,124,.12); }
+  .ladder li.lit .n, .ladder li.lit .ref { color: var(--amber); }
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; margin: 28px 0 18px; min-height: 34px; }
+  .chip { padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+  .chip.ok { background: rgba(126,224,181,.15); color: var(--mint); }
+  .chip.warn { background: rgba(244,162,97,.16); color: var(--apricot); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
+  .tile { padding: 22px; border-radius: 16px; background: linear-gradient(150deg, #1a4c3d, #183a2b); }
+  .tile .who { color: var(--muted); font-size: var(--small); }
+  .tile .frac { font-size: 38px; font-weight: 800; color: var(--amber); line-height: 1.2; margin: 6px 0; }
+  .tile .pct { font-size: 14px; color: var(--mint); }
+  .tile .note { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .src { margin-top: 18px; color: var(--muted); font-size: var(--small); }
+  details { border-radius: 16px; background: rgba(255,255,255,.035); border: 1px solid var(--line);
+    padding: 20px 24px; margin-bottom: 14px; }
+  details.plain { border-left: 4px solid var(--sky); } details.mishnah { border-left: 4px solid var(--olive); }
+  details.thirds { border-left: 4px solid var(--apricot); }
+  summary { cursor: pointer; font-weight: 650; font-size: 18px; list-style: none; display: flex;
+    justify-content: space-between; align-items: baseline; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--amber); font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  summary .tag { margin-left: auto; font-size: 14px; font-weight: 600; color: var(--mint); white-space: nowrap; }
+  summary .tag.t-ref { color: var(--amber); } summary .tag.t-plain { color: var(--sky); } summary .tag.t-mishnah { color: var(--olive); } summary .tag.t-thirds { color: var(--apricot); }
+  details > p, details > table, details > .verses { margin-top: 16px; }
+  .verses { display: grid; gap: 14px; }
+  .verse { display: grid; grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1fr); gap: 18px; padding: 14px 0;
+    border-bottom: 1px solid var(--line); }
+  .verse:last-child { border-bottom: 0; }
+  .verse .vref { color: var(--amber); font-weight: 700; font-size: 15px; }
+  .verse .tr { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); display: block; margin-bottom: 4px; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: var(--small); }
+  th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--amber); font-weight: 600; }
+  code { background: rgba(255,255,255,.1); color: #e6f0ea; padding: 2px 7px; border-radius: 6px; font-size: 14px; overflow-wrap: anywhere; }
+  a { color: var(--sky); }
+  .muted { color: var(--muted); }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .pill.plain { background: rgba(142,202,230,.15); color: var(--sky); }
+  .pill.mishnah { background: rgba(181,217,156,.15); color: var(--olive); }
+  .pill.thirds { background: rgba(244,162,97,.15); color: var(--apricot); }
+  .pill.other { background: rgba(255,255,255,.08); color: var(--text); }
+  footer { margin-top: 88px; color: var(--muted); font-size: 14px; line-height: 1.9; border-top: 1px solid var(--line); padding-top: 28px; overflow-wrap: anywhere; }
+  details > p, .panel > p, td p { max-width: 76ch; }
+  table.cards td:last-child { min-width: 13rem; }
+  table.cards td a { white-space: nowrap; }
+  .verse .vref { white-space: nowrap; }
+  .stat span { display: block; line-height: 1.45; }
+  .stats { grid-auto-rows: 1fr; }
+  @media (max-width: 900px) { .calc { grid-template-columns: 1fr; } }
+  @media (max-width: 700px) {
+    .verse { grid-template-columns: 1fr; gap: 6px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards tr:first-child { display: none; }
+    table.cards tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    table.cards td { border: 0; padding: 4px 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: 12px; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--amber); margin-bottom: 2px; }
+    summary { flex-direction: column; gap: 6px; padding-right: 28px; position: relative; font-size: 17px; }
+    summary::after { position: absolute; right: 0; top: 0; }
+    summary .tag { margin-left: 0; white-space: normal; }
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 36px 18px 72px; } .panel { padding: 14px; } .tile { padding: 16px; } .fields { grid-template-columns: 1fr 1fr; gap: 14px; }
+    :root { --small: 14px; } details { padding: 18px; }
+    .seg button { flex-basis: 100%; }
+    .stat b { font-size: 30px; } .stats { grid-template-columns: 1fr 1fr; gap: 12px; } .stat { padding: 16px; }
+    .stat span { font-size: 14px; }
+  }
+  @media (min-width: 2000px) {
+    body { font-size: 20px; } :root { --small: 17px; } .wrap { max-width: min(1680px, 72vw); }
+    h1 { font-size: 64px; } .stat b { font-size: 48px; } .stat span { font-size: 18px; }
+    h2 { font-size: 36px; } .lead { font-size: 22px; max-width: 980px; } label, .lbl { font-size: 16px; }
+    select { max-width: 14rem; } table.cards td:nth-child(2) { max-width: 76ch; }
+    select, .seg button { font-size: 18px; } .tile .frac { font-size: 46px; } summary { font-size: 21px; }
+    .ladder li { padding: 18px 22px; } .ladder li .ref, .chip, .tile .note, summary .tag { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="https://solarityai.com" class="emblem"><img src="../assets/solarity-ai-logo.png" alt="Solarity AI" width="48" height="48"></a>
+    <h1>Torah in Lean: <span>the order of heirs</span>, checked by a proof assistant</h1>
+    <p class="lead">The inheritance law of Numbers 27:8–11, Numbers 36:6–9 and Deuteronomy 21:15–17, written in Lean 4.
+      Lean proves that for every family, with any number of heirs, the verses name exactly 1 class of heirs and the shares add up to the whole estate.</p>
+    <div class="draft">⚠ Draft, not yet checked by scholars. Not for dividing a real estate.</div>
+    <div class="stats" id="stats">
+      <div class="stat"><b>1</b><span>class of heirs named, in every family (proved)</span></div>
+      <div class="stat"><b>100%</b><span>of the estate divided, nothing lost or given twice (proved)</span></div>
+      <div class="stat"><b>2 × 2</b><span>readings side by side: the order, and the double portion</span></div>
+      <div class="stat"><b>0</b><span>moves of land between tribes when heiresses follow 36:8 (proved)</span></div>
+    </div>
+  </header>
+
+  <section aria-labelledby="calc">
+    <h2 id="calc">Try a family</h2>
+    <div class="panel">
+      <div class="calc">
+        <div class="fields" id="form">
+          <div class="toggles">
+            <div><span class="lbl" id="l-order">Order of heirs</span>
+              <div class="seg" role="group" aria-labelledby="l-order" id="seg-order">
+                <button type="button" data-v="plain" aria-pressed="true">The verses' list</button>
+                <button type="button" data-v="mishnah" aria-pressed="false">Mishnah Bava Batra 8:2</button>
+              </div></div>
+            <div><span class="lbl" id="l-double">Firstborn's double portion</span>
+              <div class="seg" role="group" aria-labelledby="l-double" id="seg-double">
+                <button type="button" data-v="twoShares" aria-pressed="true">2 shares (rabbinic)</button>
+                <button type="button" data-v="twoThirds" aria-pressed="false">Two thirds</button>
+              </div></div>
+          </div>
+        </div>
+        <div>
+          <span class="lbl">Who inherits, in order</span>
+          <ol class="ladder" id="ladder" aria-live="polite"></ol>
+          <div class="chips" id="chips"></div>
+          <div class="tiles" id="tiles" aria-live="polite"></div>
+        </div>
+      </div>
+      <p class="src">Every result comes from the Lean code itself (<code>lake exe export</code>), for 1–12 heirs per class, not from a separate calculator.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="proved">
+    <h2 id="proved">What Lean proved</h2>
+    <details open>
+      <summary>Exactly 1 class of heirs, for every family <span class="tag">✓ proved · any number of heirs</span></summary>
+      <p>Each clause of Numbers 27:8–11 is written as its own condition. Lean proves that for every family exactly 1 clause applies, in both readings of the order.
+        Theorem <code>exactly_one_class</code> in <code>TorahLean/Inheritance/Order.lean</code>, from <code>applies_unique</code> and <code>heir_applies</code>.</p>
+    </details>
+    <details>
+      <summary>The shares add up to the whole estate <span class="tag">✓ proved · both double-portion readings</span></summary>
+      <p>Members of the named class share alike; the firstborn son gets his double portion. For every family and every count of heirs, the parts add up to exactly the whole.
+        Theorem <code>distribute_sound</code> in <code>TorahLean/Inheritance/Shares.lean</code>. Its 1 assumption: when the verses reach the nearest kinsman of 27:11, at least 1 kinsman exists. The verses do not say what happens otherwise.</p>
+    </details>
+    <details>
+      <summary>Where the 2 readings of the order differ <span class="tag">✓ proved</span></summary>
+      <p>The verses' list and the Mishnah name the same class in every family, except one: the father is alive and there are no children. Then the Mishnah names the father; the verses' list goes on to the brothers.
+        Theorems <code>readings_agree</code> and <code>readings_differ</code>.</p>
+    </details>
+    <details>
+      <summary>The 2 readings of the double portion <span class="tag">✓ proved</span></summary>
+      <p>2 shares (twice each other son) and two thirds give the firstborn the same fraction exactly when there are at most 2 sons; with 3 or more sons they differ.
+        Under the 2-shares reading the firstborn gets exactly twice each brother. Theorems <code>double_readings_agree_iff</code>, <code>firstborn_twice</code>, <code>firstbornFrac_matches</code>.</p>
+    </details>
+    <details>
+      <summary>The firstborn by birth, not by favour <span class="tag">✓ proved</span></summary>
+      <p>Deuteronomy 21:15–16: the double portion goes to the son born first, whichever wife the father loves. Lean proves the encoding never reads the father's preference, that the firstborn is born no later than any brother, and that the rule the verse forbids would give a different son the double portion.
+        Theorems <code>double_ignores_favour</code>, <code>firstOf_least</code>, <code>deut21_16_rules_out_favour</code>.</p>
+    </details>
+    <details>
+      <summary>Land never leaves its tribe <span class="tag">✓ proved · any number of generations</span></summary>
+      <p>Numbers 36:6–9: a daughter who inherits marries within her father's tribe. If every heiress does, land stays in its tribe over any number of generations; without the rule, 1 marriage can move it, the worry of 36:3.
+        Theorems <code>tribe_kept</code> and <code>without_rule_land_moves</code> in <code>TorahLean/Inheritance/Tribes.lean</code>.</p>
+    </details>
+    <details>
+      <summary>Every cited verse is in the pinned text <span class="tag">✓ proved · 29 verses</span></summary>
+      <p>Each rule names the verses it rests on; Lean checks each one is in the stored text. Theorem <code>citations_exist</code> in <code>TorahLean/Text/Citations.lean</code>.
+        The text files are SHA-256 pinned, and a check fails the build on any quote that is not verse text.</p>
+    </details>
+  </section>
+
+  <section aria-labelledby="verses">
+    <h2 id="verses">The verses</h2>
+    <p class="muted">JPS 1917 and the World English Bible, both public domain, exactly as published. Hebrew: <a href="https://www.sefaria.org/Numbers.27.8">Sefaria</a>.</p>
+    <div id="passages"></div>
+  </section>
+
+  <section aria-labelledby="readings">
+    <h2 id="readings">Where traditions read differently</h2>
+    <div class="panel alt">
+      <p class="muted" style="margin-top:0">Each reading is shown with its source, side by side, with no verdict.</p>
+      <div class="table-wrap"><table class="cards">
+        <tr><th>Question</th><th>Readings</th><th>Source</th></tr>
+        <tr><td data-label="Question">Does the father inherit?</td><td data-label="Readings"><span class="pill plain">verses' list</span> The verses do not name him.<br><span class="pill mishnah">Mishnah</span> Yes: before the brothers, his offspring. <span class="muted">Encoded.</span></td><td data-label="Source"><a href="https://www.sefaria.org/Mishnah_Bava_Batra.8.2">Mishnah Bava Batra 8:2</a></td></tr>
+        <tr><td data-label="Question">Who stands in for a son or brother who died first?</td><td data-label="Readings"><span class="pill mishnah">Mishnah</span> His descendants take his place. <span class="muted">Encoded as counting lines, not people.</span></td><td data-label="Source"><a href="https://www.sefaria.org/Mishnah_Bava_Batra.8.2">Mishnah Bava Batra 8:2</a></td></tr>
+        <tr><td data-label="Question">What is the double portion?</td><td data-label="Readings"><span class="pill other">rabbinic</span> The share of 2 brothers together.<br><span class="pill thirds">two thirds</span> The meaning of the same Hebrew phrase in Zechariah 13:8, a reading some modern scholars give. <span class="muted">Both encoded.</span></td><td data-label="Source"><a href="https://www.sefaria.org/Rashi_on_Deuteronomy.21.17">Rashi on Deut 21:17</a>, <a href="https://www.sefaria.org/Zechariah.13.8">Zechariah 13:8</a></td></tr>
+        <tr><td data-label="Question">From which estate?</td><td data-label="Readings"><span class="pill other">rabbinic</span> The father's, not the mother's, and only what he held at death.</td><td data-label="Source"><a href="https://www.sefaria.org/Mishnah_Bekhorot.8.9">Mishnah Bekhorot 8:9</a></td></tr>
+        <tr><td data-label="Question">Does Numbers 36 bind every generation?</td><td data-label="Readings"><span class="pill other">Talmud</span> Only that generation; the 15th of Av marks the day the tribes could marry one another. Shmuel: it was advice to the daughters of Zelophehad.</td><td data-label="Source"><a href="https://www.sefaria.org/Taanit.30b">Ta'anit 30b</a>, <a href="https://www.sefaria.org/Bava_Batra.120a">Bava Batra 120a</a></td></tr>
+        <tr><td data-label="Question">Spouses</td><td data-label="Readings"><span class="pill other">rabbinic</span> A husband inherits his wife; a wife does not inherit her husband. <span class="muted">Not encoded.</span></td><td data-label="Source"><a href="https://www.sefaria.org/Mishnah_Bava_Batra.8.1">Mishnah Bava Batra 8:1</a></td></tr>
+        <tr><td data-label="Question">Are these laws binding today?</td><td data-label="Readings"><span class="pill other">Reformed Protestant</span> Israel's judicial laws ended with that state, binding others only by their general equity. Other Christian, Jewish (including Karaite) and civil traditions have their own readings, not covered here.</td><td data-label="Source"><a href="https://www.opc.org/wcf.html">Westminster Confession 19.4</a></td></tr>
+      </table></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How to read this</h2>
+    <div class="panel alt">
+      <div class="table-wrap"><table>
+        <tr><th>Lean checks</th><th>Lean does not check</th></tr>
+        <tr><td>That this written-down reading always works</td><td>The Torah itself</td></tr>
+        <tr><td>That exactly 1 class is named and the shares add up</td><td>Which tradition's reading is right</td></tr>
+        <tr><td>That the worked cases come out as described</td><td>Heirs beyond these classes, wills, gifts, debts, a widow's claims</td></tr>
+      </table></div>
+      <p>Where traditions differ, each reading is its own record, and each is proved sound on its own. A difference between readings is a difference between readings, never a flaw in the text.</p>
+    </div>
+  </section>
+
+  <footer>
+    Source and proofs: <a href="https://github.com/Solarity-AI/torah-in-lean">github.com/Solarity-AI/torah-in-lean</a><br>
+    A sibling of <a href="https://quran-in-lean.solarityai.com">Quran in Lean</a>. Inspired by <a href="https://github.com/lexifina/lean-us-law">lean-us-law</a>.
+    Made by <a href="https://solarityai.com">Solarity AI</a> · Free to use under the <a href="https://github.com/Solarity-AI/torah-in-lean/blob/main/LICENSE">Solarity AI Use License</a>.<br>
+    Verse text: The Holy Scriptures (JPS 1917) via <a href="https://www.sefaria.org">Sefaria</a> and the <a href="https://worldenglish.bible">World English Bible</a>, both public domain.
+  </footer>
+</div>
+
+<script>
+const fields = [
+  ["sons", "Sons", 0, 12, 3],
+  ["firstborn", "Firstborn son alive", null, null, "1"],
+  ["daughters", "Daughters", 0, 12, 2],
+  ["father", "Father", null, null, "0"],
+  ["brothers", "Brothers", 0, 12, 0],
+  ["fathersBrothers", "Father's brothers", 0, 12, 0],
+  ["kinsman", "Nearest kinsmen", 1, 12, 1],
+];
+const steps = {
+  plain: [["sons","Sons","Num 27:8"],["daughters","Daughters","Num 27:8"],["brothers","Brothers","Num 27:9"],
+          ["fathersBrothers","Father's brothers","Num 27:10"],["kinsman","Nearest kinsman","Num 27:11"]],
+  mishnah: [["sons","Sons, or a son's line","Num 27:8"],["daughters","Daughters, or a daughter's line","Num 27:8"],
+          ["father","Father","Mishnah BB 8:2"],["brothers","Brothers, or a brother's line","Num 27:9"],
+          ["fathersBrothers","Father's brothers","Num 27:10"],["kinsman","Nearest kinsman","Num 27:11"]],
+};
+const names = { firstborn:"Firstborn son", son:"Each other son", daughter:"Each daughter", father:"Father",
+  brother:"Each brother", fathersBrother:"Each father's brother", kinsman:"Each kinsman" };
+const notes = { firstborn: { twoShares: "Twice each brother (Deut 21:17).", twoThirds: "Two thirds, as in Zechariah 13:8." },
+  daughter: "Daughters share alike (Num 27:8).", kinsman: "Equally near kinsmen share alike." };
+const state = { order: "plain", double: "twoShares" };
+const form = document.getElementById("form"), toggles = form.querySelector(".toggles");
+for (const [id, label, lo, hi, def] of fields) {
+  const d = document.createElement("div");
+  let opts;
+  if (id === "father") opts = [["0","Not alive"],["1","Alive"]];
+  else if (id === "firstborn") opts = [["1","Yes"],["0","No"]];
+  else opts = Array.from({length: hi - lo + 1}, (_, i) => [String(lo + i), String(lo + i)]);
+  d.innerHTML = `<label for="${id}">${label}</label><select id="${id}">` +
+    opts.map(([v, t]) => `<option value="${v}">${t}</option>`).join("") + `</select>`;
+  form.insertBefore(d, toggles);
+  d.querySelector("select").value = String(def);
+}
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const val = id => Number(document.getElementById(id).value);
+let data = null;
+function orderKey() {
+  return [val("sons") > 0, val("daughters") > 0, val("father") > 0, val("brothers") > 0, val("fathersBrothers") > 0]
+    .map(b => b ? "1" : "0").join("");
+}
+function render() {
+  if (!data) return;
+  const key = orderKey();
+  const cls = data.order[state.order][key], other = data.order[state.order === "plain" ? "mishnah" : "plain"][key];
+  const list = steps[state.order];
+  const at = list.findIndex(s => s[0] === cls);
+  document.getElementById("ladder").innerHTML = list.map(([c, label, ref], i) =>
+    `<li class="${i === at ? "lit" : i < at ? "skip" : ""}"${i === at ? ' aria-current="step"' : ""}><span class="n">${i + 1}</span><span class="who">${label}</span><span class="ref">${ref}</span></li>`).join("");
+  let n = cls === "father" ? 1 : val(cls === "kinsman" ? "kinsman" : cls);
+  const k = cls === "sons" ? `sons|${n}|${val("firstborn")}|${state.double}` : `${cls}|${n}`;
+  const r = data.shares[k];
+  const chips = document.getElementById("chips"), tiles = document.getElementById("tiles");
+  chips.innerHTML = `<span class="chip ok">✓ 1 class named (proved)</span><span class="chip ok">✓ Adds up to 1 (proved)</span>` +
+    (other !== cls ? `<span class="chip warn">⚠ readings differ: the other order names ${other === "father" ? "the father" : "the " + list.concat(steps.plain).find(s => s[0] === other)[1].toLowerCase()}</span>` : "");
+  if (!r) { tiles.innerHTML = "<p class='muted'>Case not found.</p>"; return; }
+  tiles.innerHTML = r.s.map(([h, p, count]) => {
+    const g = gcd(p, r.d), note = h === "firstborn" ? notes.firstborn[state.double] : notes[h];
+    return `<div class="tile"><div class="who">${names[h]}${count > 1 ? ` <span class="muted">× ${count}</span>` : ""}</div>` +
+      `<div class="frac">${p / g}/${r.d / g}</div><div class="pct">${(100 * p / r.d).toFixed(2)}%</div>` +
+      (note ? `<div class="note">${note}</div>` : "") + `</div>`;
+  }).join("");
+}
+for (const seg of ["order", "double"]) {
+  document.querySelectorAll(`#seg-${seg} button`).forEach(b => b.addEventListener("click", () => {
+    state[seg] = b.dataset.v;
+    document.querySelectorAll(`#seg-${seg} button`).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  }));
+}
+for (const [id] of fields) document.getElementById(id).addEventListener("change", render);
+fetch("cases.json").then(r => r.json()).then(j => { data = j; render(); });
+
+const passages = [
+  ["The order of heirs", "Numbers 27:8–11", "Numbers 27:", 8, 11, ""],
+  ["Heiresses marry within the tribe", "Numbers 36:6–9", "Numbers 36:", 6, 9, ""],
+  ["The firstborn's double portion", "Deuteronomy 21:15–17", "Deuteronomy 21:", 15, 17, ""],
+  ["The daughters of Zelophehad", "Numbers 27:1–7", "Numbers 27:", 1, 7, ""],
+  ["Why the tribe rule", "Numbers 36:1–5, 10–12", "Numbers 36:", 1, 12, "", [6, 7, 8, 9]],
+  ["The same Hebrew phrase elsewhere", "2 Kings 2:9 · Zechariah 13:8", null, 0, 0, ""],
+];
+fetch("verses.json").then(r => r.json()).then(vs => {
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const pick = (pre, a, b, skip = []) => vs.filter(v => {
+    if (!v.ref.startsWith(pre)) return false;
+    const n = Number(v.ref.split(":")[1]); return n >= a && n <= b && !skip.includes(n);
+  });
+  document.getElementById("passages").innerHTML = passages.map(([title, refs, pre, a, b, cls, skip], i) => {
+    const list = pre ? pick(pre, a, b, skip) : vs.filter(v => v.ref.startsWith("2 Kings") || v.ref.startsWith("Zechariah"));
+    return `<details class="${cls}"${i === 0 ? " open" : ""}><summary>${title} <span class="tag t-ref">${refs} · ${list.length} verse${list.length > 1 ? "s" : ""}</span></summary><div class="verses">` +
+      list.map(v => `<div class="verse"><div class="vref">${esc(v.ref)}</div><div><span class="tr">JPS 1917</span>${esc(v.jps)}</div><div><span class="tr">WEB</span>${esc(v.web)}</div></div>`).join("") +
+      `</div></details>`;
+  }).join("");
+});
+</script>
+</body>
+</html>

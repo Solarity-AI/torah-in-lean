@@ -1,0 +1,105 @@
+removed	positive	5	Serve God, understood as daily prayer
+removed	positive	7	Swear by God's name when needed
+removed	positive	85	Bring offerings from outside the Land
+removed	positive	95	Follow the rules for annulling vows
+removed	positive	96	Impurity from an animal carcass
+removed	positive	97	Impurity from eight creeping animals
+removed	positive	98	Impurity of food and drink
+removed	positive	99	Impurity of menstruation
+removed	positive	100	Impurity after childbirth
+removed	positive	101	Impurity of a person's skin affliction
+removed	positive	102	Impurity of a garment with blight
+removed	positive	103	Impurity of a house with blight
+removed	positive	104	Impurity of a man's discharge
+removed	positive	105	Impurity of semen
+removed	positive	106	Impurity of a woman's discharge
+removed	positive	107	Impurity from a human corpse
+removed	positive	108	Law of the sprinkling water
+removed	positive	142	Press a foreigner for a debt
+removed	positive	149	Check the signs of permitted animals
+removed	positive	150	Check the signs of permitted birds
+removed	positive	151	Check the signs of permitted locusts
+removed	positive	152	Check the signs of permitted fish
+removed	positive	198	Charge interest to a foreigner
+removed	positive	227	Court penalty of strangling
+removed	positive	228	Court penalty of burning
+removed	positive	229	Court penalty of stoning
+removed	negative	28	Do not listen to an idol's prophet
+removed	negative	58	Do not fear the enemy in war
+removed	negative	69	Blemished priest does not approach the altar
+removed	negative	71	Temporarily blemished priest does not serve
+removed	negative	96	No blemished offerings from non-Israelites
+removed	negative	142	No second tithe wine outside Jerusalem
+removed	negative	143	No second tithe oil outside Jerusalem
+removed	negative	150	Do not eat second tithe while impure
+removed	negative	151	Do not eat second tithe while mourning
+removed	negative	152	Spend second tithe money only on food
+removed	negative	177	Do not eat creatures bred in decay
+removed	negative	178	Do not eat worms from fruit or seed
+removed	negative	179	Do not eat any swarming creature
+removed	negative	190	No parched new grain before omer
+removed	negative	191	No fresh new grain before omer
+removed	negative	194	Do not drink wine poured to idols
+removed	negative	198	Do not eat mixtures with leaven on Passover
+removed	negative	199	No leaven after midday before Passover
+removed	negative	294	Do not punish someone who was forced
+removed	negative	308	Do not remove signs of skin affliction
+removed	negative	321	Do not travel beyond the Sabbath limit
+removed	negative	353	No intimate touch with forbidden relatives
+forgotten	positive	deut 14:23	Eat second tithe and firstlings in Jerusalem
+forgotten	positive	deut 15:22	Eat priestly gifts in ritual purity
+forgotten	positive	lev 25:6	Seventh-year produce is for eating, not trade
+forgotten	positive	num 33:53	Take possession of the Land and settle
+forgotten	positive	num 31:7	Leave one side of a siege open
+forgotten	positive	deut 20:19	Eat from the trees of a besieged city
+forgotten	positive	deut 24:9	Remember what happened to Miriam
+forgotten	positive	deut 18:13	Be wholehearted with God
+forgotten	positive	num 18:29	Give the priestly gift from the best
+forgotten	positive	lev 1:2	Offer only cattle, sheep or goats
+forgotten	positive	lev 6:5	Bring offerings between the two daily offerings
+forgotten	positive	exod 12:8	Eat the Passover lamb at night only
+forgotten	positive	num 35:19	Blood avenger pursues the murderer
+forgotten	positive	lev 13:51	Take no benefit from a blighted garment
+forgotten	positive	deut 32:3	Say a blessing over the Torah
+forgotten	positive	lev 25:35	Sustain the resident stranger
+forgotten	positive	lev 25:36	Give back interest that was taken
+split	positive	num 6:5	Nazirite's hair is holy, without other use
+split	positive	-	Make the ark and its cover
+split	positive	num 30:3	Personal vows, counted apart from Temple vows
+split	positive	-	Add leap months, counted apart from new months
+split	positive	exod 21:26	Free a servant who loses eye or tooth
+split	positive	-	Second daily lamb, counted apart
+split	positive	-	Evening incense, counted apart
+split	positive	-	Evening and morning Shema, counted apart
+split	positive	deut 21:17	Recognise the firstborn with a double portion
+forgotten	negative	deut 6:12	Do not forget faith in God
+forgotten	negative	deut 4:9	Do not forget the giving at Sinai
+forgotten	negative	exod 23:13	Do not change where Temple vessels stand
+forgotten	negative	deut 17:1	No slaughter of offerings with wrong intent
+forgotten	negative	lev 7:18	No eating offerings intended for wrong place
+forgotten	negative	deut 14:12	No eating the skin-affliction rite's slaughtered bird
+forgotten	negative	num 18:32	Levites do not give the worse part
+forgotten	negative	lev 22:25	No non-Israelite money for public offerings
+forgotten	negative	deut 17:6	No separate-sighting witnesses in capital cases
+forgotten	negative	deut 20:8	The fearful do not go to war
+forgotten	negative	deut 23:10	Avoid every evil thing in the camp
+forgotten	negative	deut 21:16	Do not pass over the firstborn son
+forgotten	negative	deut 19:13	Do not pity a deliberate murderer
+forgotten	negative	deut 25:9	No marriage to him after shoe rite
+forgotten	negative	deut 24:4	No return to a wife after unfaithfulness
+forgotten	negative	deut 15:18	Do not resent freeing a servant
+forgotten	negative	deut 15:10	Do not resent giving to the poor
+split	negative	deut 23:4	Ammonite and Moabite count as two
+split	negative	exod 22:21	Orphan and widow count as two
+split	negative	exod 23:7	Innocent and righteous count as two
+split	negative	lev 2:11	Leaven and honey count as two
+split	negative	deut 23:19	Harlot's fee and dog's price: two
+split	negative	exod 12:9	Raw and boiled Passover meat: two
+single	negative	num 4:20	Do not watch holy things being covered
+single	negative	num 8:25	Levite does not serve after fifty
+single	negative	deut 24:4	Do not bring sin on the land
+single	negative	lev 19:29	Do not let the land become immoral
+single	negative	lev 21:12	High priest does not profane the sanctuary
+single	negative	deut 21:23	Do not defile the land
+single	negative	num 17:5	Do not act like Korah
+split	negative	-	No use of firstborn donkey or heifer

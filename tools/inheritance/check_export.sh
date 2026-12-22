@@ -8,10 +8,10 @@ lake exe export > "$tmp/cases.json" && lake exe export verses > "$tmp/verses.jso
   lake exe export differences > "$tmp/differences.csv" || exit 1
 bad=0
 for f in cases.json verses.json; do
-  if cmp -s "$tmp/$f" "docs/$f"; then echo "✅ docs/$f matches lake exe export"
-  else echo "❌ docs/$f is out of date: run bash tools/export_site.sh"; bad=1; fi
+  if cmp -s "$tmp/$f" "docs/inheritance/$f"; then echo "✅ docs/inheritance/$f matches lake exe export"
+  else echo "❌ docs/inheritance/$f is out of date: run bash tools/inheritance/export_site.sh"; bad=1; fi
 done
 if cmp -s "$tmp/differences.csv" results/differences.csv; then
   echo "✅ results/differences.csv matches lake exe export differences"
-else echo "❌ results/differences.csv is out of date: run bash tools/export_site.sh"; bad=1; fi
+else echo "❌ results/differences.csv is out of date: run bash tools/inheritance/export_site.sh"; bad=1; fi
 exit $bad
