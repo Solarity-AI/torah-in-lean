@@ -35,14 +35,4 @@ theorem festival_weekdays (y : Nat) (h : 2 ≤ y) :
   unfold Hebrew.atonement booths Hebrew.weeks Hebrew.passover Hebrew.weekday at *
   omega
 
-def weekdayName (d : Nat) : String :=
-  ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"].getD (Hebrew.weekday d) ""
-
-def two (n : Nat) : String := if n < 10 then s!"0{n}" else toString n
-
-/-- A day number as a Gregorian date with its weekday. -/
-def printed (d : Nat) : String :=
-  let g := gregorian.ofDay d
-  s!"{g.year}-{two g.month}-{two g.day}, {weekdayName d}"
-
 end TorahLean

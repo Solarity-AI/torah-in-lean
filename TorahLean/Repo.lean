@@ -5,6 +5,7 @@
 import TorahLean.generated.Topics
 import TorahLean.Commandments
 import TorahLean.Festivals
+import Scripture.Calendar.Print
 /-! Everything the site shows. The numbers in the tables are computed by the code the theorems are about. -/
 namespace TorahLean
 open Scripture Scripture.Calendar

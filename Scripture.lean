@@ -13,4 +13,5 @@ import Scripture.Calendar.Easter
 import Scripture.Calendar.Hebrew
 import Scripture.Calendar.Islamic
 import Scripture.Calendar.Known
+import Scripture.Calendar.Print
 import Scripture.Calendar.Solar
