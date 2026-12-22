@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: LicenseRef-Solarity-AI-Use -->
 # Sources and licenses
 
-Each text is pinned: its SHA-256 hash stands on this page and in `data/SHA256SUMS`. `python3 data/fetch.py` downloads both sources of the 5 books again and compares them with the pinned files.
+Each text is pinned: `tools/pin.py` compares its SHA-256 hash with this page and `data/SHA256SUMS`. `python3 data/fetch.py` downloads both sources of the 5 books again and compares them with the pinned files.
 
 ## The 5 books
 
@@ -11,9 +11,18 @@ Each text is pinned: its SHA-256 hash stands on this page and in `data/SHA256SUM
 | data/text/jps1917.tsv | The Holy Scriptures, Jewish Publication Society, 1917, English, 5,846 verses | [Sefaria](https://www.sefaria.org/Genesis.1) | Public domain, as Sefaria marks it | f1852a0e4bdc15d59de284ff83b893b9e357d22772e37ddf91554a0d352b5b28 |
 | data/text/hebrew.tsv | Unicode/XML Leningrad Codex, Hebrew, 5,853 verses | [tanach.us](https://www.tanach.us/Tanach.xml) | [May be viewed or copied without restriction](https://www.tanach.us/License.html) | 0dd39034918943d3ccb5379c3059442088106f00b5c3ad93e08e9bdec5c04639 |
 
-- **Verse numbers.** The numbers of the 1917 text are the reference. The Hebrew file counts differently from Exodus 20:13, Deuteronomy 5:17 and Numbers 25:19 to the end of those chapters. The often quoted total of 5,845 verses counts 1 fewer than the 1917 text here.
+- **Verse numbers.** The numbers of the 1917 text are used everywhere. The Hebrew file counts differently from Exodus 20:13, Deuteronomy 5:17 and Numbers 25:19 to the end of those chapters, so the site shows no Hebrew there. The often quoted total of 5,845 verses counts 1 fewer than the 1917 text here.
 
 - **Hebrew letters.** Where the codex writes 1 word and reads another, both stand in the line as `(written) [read]`. Nothing else is changed.
+
+## The 613 commandments
+
+| File | What it holds | Source |
+| --- | --- | --- |
+| data/commandments/maimonides.tsv | 248 positive and 365 negative entries: number, verse and a short title of our own | [Sefer HaMitzvot](https://www.sefaria.org/Sefer_HaMitzvot%2C_Positive_Commandments) by Maimonides; 18 entries name no single verse |
+| data/commandments/nachmanides.tsv | The entries Nachmanides takes out and adds | [The conclusion of his notes](https://www.sefaria.org/Hasagot_HaRamban_on_Sefer_HaMitzvot%2C_Conclusion.2) and his 2 essays on what was left out |
+
+The titles are labels, not quotations, and no 2nd reader has checked them yet.
 
 ## The verses of the inheritance page
 

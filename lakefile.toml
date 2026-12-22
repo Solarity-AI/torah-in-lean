@@ -1,8 +1,15 @@
 name = "torah-in-lean"
-defaultTargets = ["TorahLean", "export"]
+defaultTargets = ["Scripture", "TorahLean", "scripture", "export"]
+
+[[lean_lib]]
+name = "Scripture"
 
 [[lean_lib]]
 name = "TorahLean"
+
+[[lean_exe]]
+name = "scripture"
+root = "Main"
 
 [[lean_exe]]
 name = "export"

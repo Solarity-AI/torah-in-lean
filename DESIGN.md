@@ -1,6 +1,18 @@
 <!-- SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com> -->
 <!-- SPDX-License-Identifier: LicenseRef-Solarity-AI-Use -->
-# Design: torah-in-lean.solarityai.com
+# Design
+
+The shared site of [scripture-in-lean-template](https://github.com/Solarity-AI/scripture-in-lean-template/blob/main/DESIGN.md): navy canvas, gold highlight, Newsreader and Manrope, collapsible cards.
+
+- The 3 schools use the gold, teal and sky chips, in the order rabbinic sources, Maimonides, Nachmanides. The order is by time and is no ranking.
+
+- Hebrew runs from right to left, in the reader's own system font.
+
+- Check every change at 360, 1536 and 2560 px.
+
+## The inheritance page
+
+[docs/inheritance](docs/inheritance) keeps its own look:
 
 The site is 1 deep cedar-green color world with parchment-amber highlights.
 

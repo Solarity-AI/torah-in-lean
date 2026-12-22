@@ -1,0 +1,175 @@
+{
+ "title": "Torah in Lean",
+ "lead": "The Torah in Hebrew and in the 1917 English of the Jewish Publication Society, pinned unchanged, with facts that Lean 4 proves about its calendar and its counted commandments, and 47 cited readings side by side.",
+ "tradition": "Judaism",
+ "repo": "torah-in-lean",
+ "books": [
+  {
+   "id": "gen",
+   "name": "Genesis"
+  },
+  {
+   "id": "exod",
+   "name": "Exodus"
+  },
+  {
+   "id": "lev",
+   "name": "Leviticus"
+  },
+  {
+   "id": "num",
+   "name": "Numbers"
+  },
+  {
+   "id": "deut",
+   "name": "Deuteronomy"
+  }
+ ],
+ "schools": [
+  {
+   "id": "rabbinic",
+   "name": "Rabbinic sources"
+  },
+  {
+   "id": "maimonides",
+   "name": "Maimonides"
+  },
+  {
+   "id": "nachmanides",
+   "name": "Nachmanides"
+  }
+ ],
+ "proved": [
+  {
+   "claim": "In the fixed Hebrew calendar every year from 2 on has 353, 354 or 355 days, or 383, 384 or 385 in a leap year",
+   "theorem": "TorahLean.year_lengths",
+   "file": "TorahLean/Festivals.lean",
+   "headline": true
+  },
+  {
+   "claim": "In the same calendar the New Year never falls on a Sunday, Wednesday or Friday, and the other festivals of Leviticus 23 have weekdays they never fall on",
+   "theorem": "TorahLean.festival_weekdays",
+   "file": "TorahLean/Festivals.lean",
+   "headline": true
+  },
+  {
+   "claim": "Maimonides' list has 248 positive and 365 negative commandments, 613 together",
+   "theorem": "TorahLean.maimonides_total",
+   "file": "TorahLean/Commandments.lean",
+   "headline": true
+  },
+  {
+   "claim": "Nachmanides' sum, as he states it, also comes to 248, 365 and 613, with other entries",
+   "theorem": "TorahLean.nachmanides_total",
+   "file": "TorahLean/Commandments.lean",
+   "headline": true
+  },
+  {
+   "claim": "The entries of Maimonides' list are numbered 1 to 248 and 1 to 365 with none missing or doubled",
+   "theorem": "TorahLean.maimonides_positive",
+   "file": "TorahLean/Commandments.lean"
+  },
+  {
+   "claim": "The same holds for its 365 negative entries",
+   "theorem": "TorahLean.maimonides_negative",
+   "file": "TorahLean/Commandments.lean"
+  },
+  {
+   "claim": "Nachmanides keeps 222 of the 248 and 343 of the 365 numbered entries",
+   "theorem": "TorahLean.kept_entries",
+   "file": "TorahLean/Commandments.lean"
+  },
+  {
+   "claim": "Every verse the 2 lists name exists in the pinned text",
+   "theorem": "TorahLean.commandment_verses_exist",
+   "file": "TorahLean/Commandments.lean"
+  },
+  {
+   "claim": "The pinned English text has 5 books and 5,846 verses",
+   "theorem": "TorahLean.canon_verses",
+   "file": "TorahLean/generated/Texts.lean"
+  },
+  {
+   "claim": "The Hebrew text has the same chapters, and counts its verses in another way in exactly 3 of them: Exodus 20, Numbers 25 and Deuteronomy 5",
+   "theorem": "TorahLean.textHebrew_matches",
+   "file": "TorahLean/generated/Texts.lean"
+  },
+  {
+   "claim": "Every verse a reading cites exists, every reading's rules can be followed together, and all 3 schools are present in each of the 7 topics",
+   "theorem": "TorahLean.topics_ok",
+   "file": "TorahLean/generated/Topics.lean"
+  },
+  {
+   "claim": "For every family exactly 1 class of heirs of Numbers 27:8–11 applies, in both readings of the order",
+   "theorem": "TorahLean.Inheritance.exactly_one_class",
+   "file": "TorahLean/Inheritance/Order.lean"
+  },
+  {
+   "claim": "The shares always add up to the whole estate, in both readings of the double portion",
+   "theorem": "TorahLean.Inheritance.distribute_sound",
+   "file": "TorahLean/Inheritance/Shares.lean"
+  },
+  {
+   "claim": "If every heiress marries within her father's tribe, land stays in its tribe over any number of generations",
+   "theorem": "TorahLean.Inheritance.tribe_kept",
+   "file": "TorahLean/Inheritance/Tribes.lean"
+  }
+ ],
+ "notProved": [
+  {
+   "claim": "Which list of the 613 is right",
+   "why": "Both are shown; Lean checks the counting only"
+  },
+  {
+   "claim": "That the 613 titles match the 2 books",
+   "why": "They are short labels of our own, with a verse where the book names 1, and wait for a 2nd reader"
+  },
+  {
+   "claim": "Why Nachmanides counts 16 forgotten positive commandments",
+   "why": "The printed essay on them has 17 sections; his sum is used as he states it"
+  },
+  {
+   "claim": "Every item of Nachmanides' negative sum",
+   "why": "The 7 by which the count fell short and 2 entries on idolatry are numbers in his text, not a list"
+  },
+  {
+   "claim": "That the fixed calendar was used in every century",
+   "why": "Lean proves what the rules give; history says since when they were used"
+  },
+  {
+   "claim": "Which school reads the text rightly",
+   "why": "Readings are shown side by side, with no verdict"
+  },
+  {
+   "claim": "That a paraphrase matches its source",
+   "why": "Lean cannot read the source; each reading links to it and waits for a 2nd reader"
+  }
+ ],
+ "pages": [
+  {
+   "title": "The inheritance calculator: who inherits, and how much",
+   "path": "inheritance/"
+  }
+ ],
+ "texts": [
+  {
+   "id": "jps1917",
+   "name": "The Holy Scriptures, Jewish Publication Society, 1917 (English)",
+   "language": "en",
+   "license": "Public domain",
+   "source": "https://www.sefaria.org/Genesis.1"
+  },
+  {
+   "id": "hebrew",
+   "name": "Hebrew, Unicode/XML Leningrad Codex",
+   "language": "he",
+   "license": "May be viewed or copied without restriction",
+   "source": "https://www.tanach.us/Tanach.xml",
+   "own_numbers": [
+    "exod 20:13",
+    "num 25:19",
+    "deut 5:17"
+   ]
+  }
+ ]
+}

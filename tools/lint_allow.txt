@@ -1,1 +1,2 @@
 It is never called an error in the Torah.
+5. Banned wording (`tools/lint_words.py`, case-insensitive): `error in the torah`, `errors in the torah`, `contradiction in the torah`, `contradictions in the torah`, `the torah is wrong`, `torah is inconsistent`, `torah proved consistent`, `proved the torah`, `error in the bible`, `the bible is wrong`, `barbaric`, `primitive law`, `the correct reading`, `the right reading`, `the true meaning`.

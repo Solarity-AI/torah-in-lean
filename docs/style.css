@@ -1,0 +1,93 @@
+/* SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+   SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
+   The look of quran-in-lean.solarityai.com, shared by every repo of the template. */
+:root {
+  --bg: #0a1a3a; --panel: #102649; --surface: #153251;
+  --gold: #ffd166; --teal: #59dac1; --sky: #96d3ff; --amber: #ffbd79;
+  --text: #f3f3e9; --muted: #b4c9ce; --line: #35536a; --rule: #56666b;
+  --small: .9375rem; --body: 1.0625rem; --gutter: 32px; --gap: 20px; --section: 48px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0; color: var(--text); font: var(--body)/1.6 Manrope, "Segoe UI", sans-serif;
+  background: radial-gradient(ellipse at 94% 4%, #12505b 0, transparent 48%),
+    radial-gradient(ellipse at 5% 0%, #163c74 0, transparent 52%),
+    linear-gradient(150deg, var(--bg), #0c2450 58%, #0b3a4a);
+  background-attachment: fixed;
+}
+h1, h2, h3, .stat b, .card-title { font-family: Newsreader, Georgia, serif; font-weight: 600; line-height: 1.2; margin: 0; }
+p { margin: 0; max-width: 72ch; }
+a { color: var(--sky); text-underline-offset: .18em; }
+button, select, input { font: inherit; }
+button, select, summary { cursor: pointer; }
+:is(input, select, button, summary, a):focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.wrap { max-width: 1464px; margin: 0 auto; padding: 24px var(--gutter) 64px; }
+.masthead { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.masthead a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--small); }
+.brand { gap: 12px; color: var(--text); font-weight: 700; text-decoration: none; }
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: var(--section); padding: var(--section) 0 8px; }
+h1 { font-size: clamp(2.25rem, 4vw, 4.25rem); letter-spacing: -.03em; color: var(--gold); }
+h2 { font-size: 1.75rem; margin: var(--section) 0 12px; }
+.lead { margin-top: 14px; }
+.pages { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 700; }
+.pages:empty { display: none; }
+.draft { margin-top: 14px; color: var(--amber); font-weight: 700; }
+.muted, .count, footer, .meta { color: var(--muted); }
+.muted, .count, footer, .meta, .chip, table, code, .field span, #clear, .verse { font-size: var(--small); }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.stat { padding-top: 10px; border-top: 1px solid var(--rule); }
+.stat b { display: block; font-size: clamp(1.75rem, 2.3vw, 2.75rem); color: var(--gold); font-variant-numeric: lining-nums tabular-nums; }
+.stat span { color: var(--muted); font-size: var(--small); }
+.claims { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--gap); margin: 20px 0; }
+.claim, .card, .reading { border: 1px solid var(--line); background: var(--panel); border-radius: 16px; }
+.claim { padding: 20px; display: flex; flex-direction: column; gap: 10px; justify-content: space-between; }
+.claim code { color: var(--teal); overflow-wrap: anywhere; }
+.cards { display: grid; gap: 14px; }
+.card summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 14px 20px; list-style: none; }
+.card summary::-webkit-details-marker { display: none; }
+.card summary::after { content: "+"; font-size: 1.5rem; line-height: 1; color: var(--gold); }
+.card[open] summary::after { content: "−"; }
+.card-title { font-size: 1.3rem; flex: 1; }
+.card-body { padding: 4px 20px 22px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; overflow-wrap: break-word; }
+section > .card + .card { margin-top: 14px; }
+.scroll { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); }
+th { color: var(--gold); }
+td { font-variant-numeric: lining-nums tabular-nums; }
+.whole { white-space: nowrap; }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; margin: 12px 0; }
+.field { display: grid; gap: 6px; }
+.field span { color: var(--muted); }
+.grow { flex: 1 1 260px; }
+input, select, #clear { min-height: 46px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 14px; max-width: 100%; }
+input { width: 100%; }
+::placeholder { color: var(--muted); opacity: 1; }
+#count { margin-bottom: 12px; }
+.verses { display: grid; gap: 8px; }
+.verse { border-left: 3px solid var(--gold); padding-left: 14px; }
+.verse b { color: var(--gold); margin-right: 8px; }
+.verse p + p { margin-top: 4px; color: var(--muted); }
+.verse p:not(:lang(en)) { font-size: 1.125em; font-family: Manrope, "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", "Noto Serif Hebrew", "Arial Hebrew", "Noto Sans", "Segoe UI", sans-serif; }
+.readings { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.reading { background: var(--surface); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.reading h3 { font-size: 1.15rem; }
+.chip { display: inline-block; border: 1px solid currentColor; border-radius: 999px; padding: 1px 12px; font-weight: 700; align-self: start; }
+.s0 { color: var(--gold); } .s1 { color: var(--teal); } .s2 { color: var(--sky); } .s3 { color: var(--amber); }
+.tension { border-left: 3px solid var(--amber); padding-left: 14px; }
+.empty { padding: 24px 0; color: var(--muted); }
+footer { margin-top: var(--section); padding-top: 20px; border-top: 1px solid var(--rule); display: grid; gap: 8px; }
+@media (min-width: 761px) and (max-width: 1999px) { .readings { grid-template-columns: repeat(auto-fit, minmax(max(300px, 30%), 1fr)); } }
+@media (min-width: 2000px) { :root { --body: 1.1875rem; --small: 1.0625rem; } .wrap { max-width: 2080px; } }
+@media (max-width: 760px) {
+  :root { --gutter: 16px; --section: 32px; --small: .875rem; }
+  .hero { grid-template-columns: 1fr; gap: 24px; }
+  .claims, .readings { grid-template-columns: 1fr; }
+  .field { flex: 1 1 140px; } .grow { flex-basis: 100%; }
+  .stack thead { display: none; }
+  .stack tr { display: grid; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .stack td { border: 0; padding: 3px 0; overflow-wrap: anywhere; }
+  .stack td::before { content: attr(data-label) ": "; color: var(--gold); font-weight: 700; }
+}

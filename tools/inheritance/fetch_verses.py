@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 """Downloads the cited verses in 2 public-domain English translations, or checks the pinned copies.
 
-  python3 tools/fetch_verses.py           # download into data/verses/ (needs the network)
-  python3 tools/fetch_verses.py --check   # offline: the files match the SHA-256 pinned in data/SOURCES.md
+  python3 tools/inheritance/fetch_verses.py           # download into data/verses/ (needs the network)
+  python3 tools/inheritance/fetch_verses.py --check   # offline: the files match the SHA-256 pinned in data/SOURCES.md
 
 JPS 1917 comes from Sefaria's API (version "The Holy Scriptures: A New Translation (JPS 1917)", public domain).
 The World English Bible (WEB, public domain) comes from api.getbible.net.
@@ -21,7 +21,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "data" / "verses"
 
 # (book, chapter, first verse, last verse): every passage the project cites.

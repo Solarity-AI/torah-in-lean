@@ -1,0 +1,103 @@
+{
+  "repo": "torah-in-lean",
+  "title": "Torah in Lean",
+  "lib": "TorahLean",
+  "site": "https://solarity-ai.github.io/torah-in-lean/",
+  "lead": "The Torah in Hebrew and in the 1917 English of the Jewish Publication Society, pinned unchanged, with facts that Lean 4 proves about its calendar and its counted commandments, and 47 cited readings side by side.",
+  "tradition": "Judaism",
+  "books": [
+    {
+      "id": "gen",
+      "name": "Genesis"
+    },
+    {
+      "id": "exod",
+      "name": "Exodus"
+    },
+    {
+      "id": "lev",
+      "name": "Leviticus"
+    },
+    {
+      "id": "num",
+      "name": "Numbers"
+    },
+    {
+      "id": "deut",
+      "name": "Deuteronomy"
+    }
+  ],
+  "canon_text": "jps1917",
+  "texts": [
+    {
+      "id": "jps1917",
+      "name": "The Holy Scriptures, Jewish Publication Society, 1917 (English)",
+      "language": "en",
+      "license": "Public domain",
+      "source": "https://www.sefaria.org/Genesis.1"
+    },
+    {
+      "id": "hebrew",
+      "name": "Hebrew, Unicode/XML Leningrad Codex",
+      "language": "he",
+      "own_numbers": [
+        "exod 20:13",
+        "num 25:19",
+        "deut 5:17"
+      ],
+      "license": "May be viewed or copied without restriction",
+      "source": "https://www.tanach.us/Tanach.xml"
+    }
+  ],
+  "schools": [
+    {
+      "id": "rabbinic",
+      "name": "Rabbinic sources"
+    },
+    {
+      "id": "maimonides",
+      "name": "Maimonides"
+    },
+    {
+      "id": "nachmanides",
+      "name": "Nachmanides"
+    }
+  ],
+  "topics": [
+    "sabbath",
+    "festivals",
+    "food",
+    "justice",
+    "inheritance",
+    "stranger",
+    "worship"
+  ],
+  "pages": [
+    {
+      "title": "The inheritance calculator: who inherits, and how much",
+      "path": "inheritance/"
+    }
+  ],
+  "scripture_names": [
+    "Torah",
+    "Hebrew Bible",
+    "Tanakh",
+    "Bible"
+  ],
+  "banned": [
+    "proves Judaism",
+    "disproves Judaism",
+    "contradiction in the torah",
+    "contradictions in the torah",
+    "torah is inconsistent",
+    "torah proved consistent",
+    "proved the torah",
+    "the bible is wrong",
+    "barbaric",
+    "primitive law",
+    "the correct reading",
+    "the right reading",
+    "the true meaning"
+  ],
+  "min_readings": 40
+}

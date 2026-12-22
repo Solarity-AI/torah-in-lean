@@ -1,0 +1,613 @@
+positive	1	exod 20:2	Hold that God exists
+positive	2	deut 6:4	Hold that God is one
+positive	3	deut 6:5	Love God
+positive	4	deut 6:13	Stand in fear of God
+positive	5	exod 23:25	Serve God, understood as daily prayer
+positive	6	deut 10:20	Keep close company with the sages
+positive	7	deut 10:20	Swear by God's name when needed
+positive	8	deut 28:9	Imitate God's ways
+positive	9	lev 22:32	Sanctify God's name in public
+positive	10	deut 6:7	Recite the Shema evening and morning
+positive	11	deut 6:7	Study Torah and teach it
+positive	12	deut 6:8	Wear tefillin on the head
+positive	13	deut 6:8	Bind tefillin on the arm
+positive	14	num 15:38	Put fringes on garment corners
+positive	15	deut 6:9	Fix a mezuzah on the doorpost
+positive	16	deut 31:12	Gather the people to hear Torah
+positive	17	deut 17:18	King writes a Torah scroll for himself
+positive	18	deut 31:19	Each man writes a Torah scroll
+positive	19	deut 8:10	Bless God after eating
+positive	20	exod 25:8	Build the Temple
+positive	21	lev 19:30	Hold the Temple in awe
+positive	22	num 18:2	Keep watch around the Temple
+positive	23	num 18:23	Levites do their Temple service
+positive	24	exod 30:19	Priests wash hands and feet before service
+positive	25	exod 27:21	Priests light the Temple lamps
+positive	26	num 6:23	Priests bless the people
+positive	27	exod 25:30	Set out the showbread
+positive	28	exod 30:7	Burn incense twice a day
+positive	29	lev 6:6	Keep the altar fire burning
+positive	30	lev 6:3	Clear the altar ashes daily
+positive	31	num 5:2	Send the impure out of the camp
+positive	32	lev 21:8	Give honour to the priests
+positive	33	exod 28:2	Priests wear the priestly garments
+positive	34	num 7:9	Carry the ark on the shoulders
+positive	35	exod 30:31	Prepare the anointing oil
+positive	36	deut 18:6	Priests serve in rotating watches
+positive	37	lev 21:3	Priests mourn and bury close relatives
+positive	38	lev 21:13	High priest marries a virgin
+positive	39	num 28:3	Offer the two daily lambs
+positive	40	lev 6:13	High priest's daily grain offering
+positive	41	num 28:9	Added offering for the Sabbath
+positive	42	num 28:11	Added offering for the new month
+positive	43	lev 23:8	Added offering for the days of Passover
+positive	44	lev 23:10	Bring the omer of barley
+positive	45	num 28:26	Added offering for Shavuot
+positive	46	lev 23:17	Bring two loaves on Shavuot
+positive	47	num 29:1	Added offering for the first of Tishrei
+positive	48	num 29:7	Added offering for Yom Kippur
+positive	49	-	Perform the Yom Kippur Temple service
+positive	50	num 29:13	Added offering for Sukkot
+positive	51	-	Added offering for the eighth day
+positive	52	exod 23:14	Three pilgrim festivals each year
+positive	53	deut 16:16	Appear at the Temple on festivals
+positive	54	deut 16:14	Rejoice on the festivals
+positive	55	num 9:13	Slaughter the Passover lamb
+positive	56	exod 12:8	Eat the roasted Passover lamb at night
+positive	57	num 9:11	Slaughter the second Passover lamb
+positive	58	num 9:11	Eat the second Passover lamb
+positive	59	num 10:10	Sound trumpets over the festival offerings
+positive	60	lev 22:27	Offer animals from the eighth day on
+positive	61	lev 22:21	Bring only unblemished offerings
+positive	62	lev 2:13	Salt every offering
+positive	63	lev 1:2	Procedure of the burnt offering
+positive	64	lev 6:18	Procedure of the sin offering
+positive	65	lev 7:1	Procedure of the guilt offering
+positive	66	lev 3:1	Procedure of the peace offering
+positive	67	lev 2:1	Procedure of the grain offering
+positive	68	lev 4:13	Offering for a court's mistaken ruling
+positive	69	lev 4:27	Fixed sin offering for an unwitting sin
+positive	70	lev 5:17	Guilt offering when sin is uncertain
+positive	71	lev 5:15	Guilt offering for certain definite sins
+positive	72	lev 5:1	Sin offering scaled to means
+positive	73	num 5:7	Confess sins before God
+positive	74	lev 15:13	Offering after a man's discharge heals
+positive	75	lev 15:28	Offering after a woman's discharge heals
+positive	76	lev 12:6	Offering after childbirth
+positive	77	lev 14:10	Offering after recovery from skin affliction
+positive	78	lev 27:32	Tithe the herd and flock
+positive	79	exod 13:2	Set apart firstborn animals
+positive	80	exod 22:28	Redeem the firstborn son
+positive	81	exod 34:20	Redeem a firstborn donkey with a lamb
+positive	82	exod 34:20	Break the unredeemed firstborn donkey's neck
+positive	83	deut 12:5	Bring due offerings at the next festival
+positive	84	deut 12:14	Offer sacrifices only at the Temple
+positive	85	deut 12:26	Bring offerings from outside the Land
+positive	86	deut 12:15	Redeem consecrated animals that become blemished
+positive	87	lev 27:10	A substituted animal also becomes holy
+positive	88	lev 6:9	Priests eat what remains of grain offerings
+positive	89	exod 29:33	Priests eat sin and guilt offerings
+positive	90	lev 7:19	Burn consecrated food that became impure
+positive	91	lev 7:17	Burn sacrificial meat left too long
+positive	92	num 6:5	Nazirite lets the hair grow
+positive	93	num 6:13	Nazirite shaves and offers at the end
+positive	94	deut 23:24	Keep what one's lips have promised
+positive	95	num 30:3	Follow the rules for annulling vows
+positive	96	lev 11:24	Impurity from an animal carcass
+positive	97	-	Impurity from eight creeping animals
+positive	98	-	Impurity of food and drink
+positive	99	-	Impurity of menstruation
+positive	100	-	Impurity after childbirth
+positive	101	-	Impurity of a person's skin affliction
+positive	102	-	Impurity of a garment with blight
+positive	103	-	Impurity of a house with blight
+positive	104	-	Impurity of a man's discharge
+positive	105	-	Impurity of semen
+positive	106	-	Impurity of a woman's discharge
+positive	107	-	Impurity from a human corpse
+positive	108	-	Law of the sprinkling water
+positive	109	lev 15:16	Immerse in water to become pure
+positive	110	-	Purification rite after skin affliction
+positive	111	lev 14:9	Shaving after recovery from skin affliction
+positive	112	lev 13:45	Make the skin affliction publicly known
+positive	113	num 19:9	Prepare the red heifer's ashes
+positive	114	lev 27:2	Valuation vows for people
+positive	115	lev 27:11	Valuation of animals
+positive	116	lev 27:14	Valuation of houses
+positive	117	lev 27:16	Valuation of fields
+positive	118	lev 5:16	Repay misused holy things plus a fifth
+positive	119	lev 19:24	Fourth-year fruit is holy
+positive	120	lev 19:10	Leave the field corner for the poor
+positive	121	lev 23:22	Leave gleanings for the poor
+positive	122	deut 24:19	Leave the forgotten sheaf
+positive	123	lev 19:10	Leave unformed grape clusters
+positive	124	lev 19:10	Leave fallen grapes
+positive	125	exod 23:19	Bring first fruits to the Temple
+positive	126	deut 18:4	Set aside the priests' portion of produce
+positive	127	lev 27:30	Set aside the first tithe
+positive	128	deut 14:22	Set aside the second tithe
+positive	129	num 18:26	Levites give a tithe to the priests
+positive	130	deut 14:28	Set aside the poor tithe
+positive	131	deut 26:13	Make the declaration over tithes
+positive	132	deut 26:5	Recite the declaration over first fruits
+positive	133	num 15:20	Set aside a portion of dough
+positive	134	exod 23:11	Leave seventh-year produce free to all
+positive	135	exod 34:21	Rest the land in the seventh year
+positive	136	lev 25:10	Sanctify the fiftieth year
+positive	137	lev 25:9	Sound the shofar in the Jubilee
+positive	138	lev 25:24	Return land to its owners at Jubilee
+positive	139	lev 25:29	Redeeming houses in walled cities
+positive	140	lev 25:8	Count years and cycles to the Jubilee
+positive	141	deut 15:3	Release debts in the seventh year
+positive	142	deut 15:3	Press a foreigner for a debt
+positive	143	deut 18:3	Give priests shoulder, cheeks and stomach
+positive	144	deut 18:4	Give priests the first fleece
+positive	145	lev 27:28	Law of devoted property
+positive	146	deut 12:21	Slaughter animals properly before eating
+positive	147	lev 17:13	Cover the blood of birds and game
+positive	148	deut 22:7	Send the mother bird away
+positive	149	lev 11:2	Check the signs of permitted animals
+positive	150	deut 14:11	Check the signs of permitted birds
+positive	151	lev 11:21	Check the signs of permitted locusts
+positive	152	lev 11:9	Check the signs of permitted fish
+positive	153	exod 12:2	Fix the months and years
+positive	154	exod 23:12	Rest on the Sabbath
+positive	155	exod 20:8	Sanctify the Sabbath in words
+positive	156	exod 12:15	Remove leaven before Passover
+positive	157	exod 13:8	Tell the Exodus story on Passover night
+positive	158	exod 12:18	Eat unleavened bread on Passover night
+positive	159	exod 12:16	Rest on the first day of Passover
+positive	160	exod 12:16	Rest on the seventh day of Passover
+positive	161	lev 23:15	Count forty-nine days from the omer
+positive	162	lev 23:21	Rest on Shavuot
+positive	163	lev 23:24	Rest on the first of Tishrei
+positive	164	lev 16:29	Fast on Yom Kippur
+positive	165	lev 16:31	Rest from work on Yom Kippur
+positive	166	lev 23:35	Rest on the first day of Sukkot
+positive	167	lev 23:36	Rest on the eighth day of Sukkot
+positive	168	lev 23:42	Live in a sukkah for seven days
+positive	169	lev 23:40	Take the four species on Sukkot
+positive	170	num 29:1	Hear the shofar on the first of Tishrei
+positive	171	exod 30:13	Give the yearly half shekel
+positive	172	deut 18:15	Listen to a true prophet
+positive	173	deut 17:15	Appoint a king
+positive	174	deut 17:11	Obey the high court
+positive	175	exod 23:2	Follow the majority in disputes of law
+positive	176	deut 16:18	Appoint judges and officers
+positive	177	lev 19:15	Judges treat both sides equally
+positive	178	lev 5:1	Give testimony in court
+positive	179	deut 13:15	Examine witnesses thoroughly
+positive	180	deut 19:19	Give plotting witnesses their intended penalty
+positive	181	deut 21:1	Rite of the heifer for unsolved murder
+positive	182	deut 19:3	Prepare cities of refuge
+positive	183	num 35:2	Give the Levites cities
+positive	184	deut 22:8	Build a railing and remove dangers
+positive	185	deut 12:2	Destroy idols and their shrines
+positive	186	deut 13:17	Law of the city turned to idolatry
+positive	187	deut 20:17	War against the seven Canaanite nations
+positive	188	deut 25:19	Blot out the memory of Amalek
+positive	189	deut 25:17	Remember what Amalek did
+positive	190	deut 20:11	Offer peace terms in an optional war
+positive	191	deut 20:2	Appoint a priest to address the troops
+positive	192	deut 23:13	Set a latrine place outside the camp
+positive	193	deut 23:14	Carry a digging tool in camp
+positive	194	lev 5:23	Return what was robbed
+positive	195	deut 15:8	Give charity to the poor
+positive	196	deut 15:14	Give gifts to a freed Hebrew servant
+positive	197	exod 22:24	Lend money to the poor
+positive	198	deut 23:21	Charge interest to a foreigner
+positive	199	exod 22:25	Return a needed pledge to its owner
+positive	200	deut 24:15	Pay wages on the same day
+positive	201	deut 23:25	Let a worker eat from the crop
+positive	202	exod 23:5	Help unload a burdened animal
+positive	203	deut 22:4	Help lift a fallen load
+positive	204	deut 22:1	Return lost property
+positive	205	lev 19:17	Rebuke someone who does wrong
+positive	206	lev 19:18	Love your fellow as yourself
+positive	207	deut 10:19	Love the convert
+positive	208	lev 19:36	Keep accurate weights and measures
+positive	209	lev 19:32	Honour scholars and the old
+positive	210	exod 20:12	Honour father and mother
+positive	211	lev 19:3	Revere father and mother
+positive	212	gen 9:7	Have children
+positive	213	deut 24:1	Marry through a formal betrothal
+positive	214	deut 24:5	Groom stays with his bride one year
+positive	215	gen 17:10	Circumcise sons
+positive	216	deut 25:5	Marry a childless brother's widow
+positive	217	deut 25:9	Release the widow by removing the shoe
+positive	218	deut 22:29	Man who forced a woman marries her
+positive	219	deut 22:19	Penalty for slandering one's bride
+positive	220	exod 22:15	Law of the seducer
+positive	221	deut 21:11	Law of the woman captured in war
+positive	222	deut 24:1	Divorce with a written document
+positive	223	num 5:12	Law of the suspected wife
+positive	224	deut 25:2	Courts give lashes for certain sins
+positive	225	num 35:25	Exile the accidental killer
+positive	226	exod 21:20	Court penalty of the sword
+positive	227	exod 21:16	Court penalty of strangling
+positive	228	lev 20:14	Court penalty of burning
+positive	229	deut 22:24	Court penalty of stoning
+positive	230	deut 21:22	Hang certain bodies after execution
+positive	231	deut 21:23	Bury the executed the same day
+positive	232	exod 21:2	Law of the Hebrew servant
+positive	233	exod 21:8	Master marries the Hebrew maidservant
+positive	234	exod 21:8	Redeem the Hebrew maidservant
+positive	235	lev 25:46	Law of the Canaanite servant
+positive	236	exod 21:18	Law of one who injures another
+positive	237	exod 21:28	Law of damage by an ox
+positive	238	exod 21:33	Law of damage by a pit
+positive	239	-	Law of the thief
+positive	240	exod 22:4	Law of damage by grazing
+positive	241	exod 22:5	Law of damage by fire
+positive	242	exod 22:6	Law of the unpaid guardian
+positive	243	exod 22:9	Law of the paid guardian and renter
+positive	244	exod 22:13	Law of the borrower
+positive	245	lev 25:14	Law of buying and selling
+positive	246	exod 22:8	Law of claims between two parties
+positive	247	deut 25:12	Save a pursued person from the pursuer
+positive	248	num 27:8	Law of inheritance
+negative	1	exod 20:3	Do not accept any other god
+negative	2	exod 20:4	Do not make an idol to worship
+negative	3	lev 19:4	Do not make an idol for others
+negative	4	exod 20:20	Do not make images even as ornament
+negative	5	exod 20:5	Do not bow to an idol
+negative	6	exod 20:5	Do not worship an idol its own way
+negative	7	lev 18:21	Do not give children to Molech
+negative	8	lev 19:31	Do not act as a medium (ov)
+negative	9	lev 19:31	Do not act as a soothsayer (yidoni)
+negative	10	lev 19:4	Do not turn to the study of idolatry
+negative	11	deut 16:22	Do not set up a pillar
+negative	12	lev 26:1	Do not lay a stone for bowing
+negative	13	deut 16:21	Do not plant trees in the Temple
+negative	14	exod 23:13	Do not swear by an idol
+negative	15	exod 23:13	Do not lead a community to idolatry
+negative	16	deut 13:12	Do not entice an individual to idolatry
+negative	17	deut 13:9	Do not love the enticer
+negative	18	deut 13:9	Do not soften anger toward the enticer
+negative	19	deut 13:9	Do not rescue the enticer
+negative	20	deut 13:9	Do not plead for the enticer
+negative	21	deut 13:9	Do not hide evidence against the enticer
+negative	22	deut 7:25	Do not use the ornaments of idols
+negative	23	deut 13:17	Do not rebuild a condemned city
+negative	24	deut 13:18	Do not benefit from a condemned city
+negative	25	deut 7:26	Do not bring idol property into your house
+negative	26	deut 18:20	Do not prophesy in an idol's name
+negative	27	deut 18:20	Do not prophesy falsely in God's name
+negative	28	deut 13:4	Do not listen to an idol's prophet
+negative	29	deut 18:22	Do not fear the false prophet
+negative	30	lev 20:23	Do not follow the customs of idolaters
+negative	31	deut 18:10	Do not practise divination
+negative	32	deut 18:10	Do not pick lucky times by the stars
+negative	33	deut 18:10	Do not follow omens
+negative	34	deut 18:10	Do not practise sorcery
+negative	35	deut 18:11	Do not cast charms
+negative	36	deut 18:11	Do not consult a medium (ov)
+negative	37	deut 18:11	Do not consult a soothsayer (yidoni)
+negative	38	deut 18:11	Do not seek contact with the dead
+negative	39	deut 22:5	Women do not wear men's dress
+negative	40	deut 22:5	Men do not wear women's dress
+negative	41	lev 19:28	Do not tattoo the body
+negative	42	deut 22:11	Do not wear wool and linen mixed
+negative	43	lev 19:27	Do not shave the sides of the head
+negative	44	lev 19:27	Do not shave the beard
+negative	45	deut 14:1	Do not cut yourself for the dead
+negative	46	deut 17:16	Do not settle in Egypt
+negative	47	num 15:39	Do not stray after heart and eyes
+negative	48	deut 7:2	No treaty with the seven nations
+negative	49	deut 20:16	Do not spare the seven nations
+negative	50	deut 7:2	Do not show favour to idolaters
+negative	51	exod 23:33	Do not let idolaters settle in the Land
+negative	52	deut 7:3	Do not intermarry with idolaters
+negative	53	deut 23:4	No marriage with Ammonite or Moabite men
+negative	54	deut 23:8	Do not reject Edomite converts
+negative	55	deut 23:8	Do not reject Egyptian converts
+negative	56	deut 23:7	Do not offer peace to Ammon and Moab
+negative	57	deut 20:19	Do not destroy fruit trees in a siege
+negative	58	deut 7:21	Do not fear the enemy in war
+negative	59	deut 25:19	Do not forget what Amalek did
+negative	60	exod 22:27	Do not blaspheme God
+negative	61	lev 19:12	Do not break an oath
+negative	62	exod 20:7	Do not swear in vain
+negative	63	lev 22:32	Do not profane God's name
+negative	64	deut 6:16	Do not test God's promises
+negative	65	deut 12:4	Do not destroy holy places or names
+negative	66	deut 21:23	Do not leave a hanged body overnight
+negative	67	num 18:5	Do not neglect the Temple watch
+negative	68	lev 16:2	High priest does not enter at will
+negative	69	lev 21:23	Blemished priest does not approach the altar
+negative	70	lev 21:17	Permanently blemished priest does not serve
+negative	71	lev 21:18	Temporarily blemished priest does not serve
+negative	72	num 18:3	Levites and priests do not exchange tasks
+negative	73	lev 10:9	Do not serve or rule after drinking
+negative	74	num 18:4	Non-priest does not serve in the Temple
+negative	75	lev 22:2	Impure priest does not serve
+negative	76	lev 21:6	Priest does not serve before sunset purification
+negative	77	num 5:3	Impure person does not enter the Sanctuary
+negative	78	deut 23:11	Impure person does not enter Levites' camp
+negative	79	exod 20:22	Do not build the altar with iron-cut stones
+negative	80	exod 20:23	Do not climb the altar by steps
+negative	81	lev 6:6	Do not put out the altar fire
+negative	82	exod 30:9	Do not use the gold altar for sacrifices
+negative	83	exod 30:32	Do not copy the anointing oil
+negative	84	exod 30:32	Do not anoint ordinary people with it
+negative	85	exod 30:37	Do not copy the Temple incense
+negative	86	exod 25:15	Do not remove the ark's poles
+negative	87	-	Do not loosen breastplate from ephod
+negative	88	exod 28:32	Do not tear the high priest's robe
+negative	89	deut 12:13	Do not offer sacrifices outside the Temple
+negative	90	deut 12:13	Do not slaughter sacrifices outside the Temple
+negative	91	lev 22:20	Do not dedicate blemished animals to the altar
+negative	92	lev 22:22	Do not slaughter blemished animals as offerings
+negative	93	lev 22:24	Do not sprinkle blood of blemished animals
+negative	94	lev 22:22	Do not burn parts of blemished animals
+negative	95	deut 17:1	Do not offer a temporarily blemished animal
+negative	96	lev 22:25	No blemished offerings from non-Israelites
+negative	97	lev 22:21	Do not blemish a consecrated animal
+negative	98	lev 2:11	Do not offer leaven or honey
+negative	99	lev 2:13	Do not offer without salt
+negative	100	deut 23:19	No offering from prostitute's or dog's price
+negative	101	lev 22:28	No slaughter of animal and young same day
+negative	102	lev 5:11	No oil on a sinner's grain offering
+negative	103	lev 5:11	No frankincense on a sinner's grain offering
+negative	104	num 5:15	No oil on the suspected wife's offering
+negative	105	num 5:15	No frankincense on the suspected wife's offering
+negative	106	lev 27:10	Do not exchange a consecrated animal
+negative	107	lev 27:26	Do not switch an animal's offering type
+negative	108	num 18:17	Do not redeem a pure firstborn animal
+negative	109	lev 27:33	Do not sell the animal tithe
+negative	110	lev 27:28	Do not sell devoted land
+negative	111	lev 27:28	Do not redeem devoted land
+negative	112	lev 5:8	Do not sever the bird sin offering's head
+negative	113	deut 15:19	Do not work a consecrated animal
+negative	114	deut 15:19	Do not shear a consecrated animal
+negative	115	exod 23:18	Do not slaughter Passover lamb over leaven
+negative	116	exod 23:18	Do not leave Passover fat overnight
+negative	117	exod 12:10	Do not leave Passover meat until morning
+negative	118	deut 16:4	Do not keep festival meat past its time
+negative	119	num 9:12	No leftover second Passover meat until morning
+negative	120	lev 22:30	Do not leave thanksgiving meat until morning
+negative	121	exod 12:46	Do not break a Passover lamb's bone
+negative	122	num 9:12	Do not break second Passover lamb's bone
+negative	123	exod 12:46	Do not take Passover meat outside
+negative	124	lev 6:10	Do not bake grain offering remains leavened
+negative	125	exod 12:9	Do not eat Passover lamb raw or boiled
+negative	126	exod 12:45	No Passover lamb for a resident alien
+negative	127	exod 12:48	No Passover lamb for the uncircumcised
+negative	128	exod 12:43	No Passover lamb for an apostate Israelite
+negative	129	lev 12:4	Impure person does not eat holy food
+negative	130	lev 7:19	Do not eat holy meat become impure
+negative	131	exod 29:34	Do not eat leftover sacrificial meat
+negative	132	exod 29:34	Do not eat an offering with wrong intent
+negative	133	lev 22:10	Non-priest does not eat the priestly portion
+negative	134	lev 22:10	Priest's tenant or worker does not eat it
+negative	135	lev 22:10	Uncircumcised man does not eat priestly portion
+negative	136	lev 22:4	Impure priest does not eat the priestly portion
+negative	137	lev 22:12	Disqualified priestly daughter does not eat holy food
+negative	138	lev 6:16	Do not eat a priest's grain offering
+negative	139	lev 6:23	Do not eat inner sin offerings
+negative	140	deut 14:3	Do not eat disqualified offerings
+negative	141	deut 12:17	No second tithe grain outside Jerusalem
+negative	142	deut 12:17	No second tithe wine outside Jerusalem
+negative	143	deut 12:17	No second tithe oil outside Jerusalem
+negative	144	deut 12:17	No firstborn animal eaten outside Jerusalem
+negative	145	deut 12:17	No sin or guilt offering outside courtyard
+negative	146	deut 12:17	Do not eat burnt offering meat
+negative	147	deut 12:17	No lesser offerings before blood is sprinkled
+negative	148	exod 29:33	Non-priest does not eat most holy offerings
+negative	149	deut 12:17	Priests do not eat first fruits outside
+negative	150	deut 26:14	Do not eat second tithe while impure
+negative	151	deut 26:14	Do not eat second tithe while mourning
+negative	152	deut 26:14	Spend second tithe money only on food
+negative	153	lev 22:15	Do not eat produce before tithing
+negative	154	exod 22:28	Do not separate tithes out of order
+negative	155	deut 23:22	Do not delay vowed offerings
+negative	156	exod 23:15	Do not come to festivals empty-handed
+negative	157	num 30:3	Do not break a vow
+negative	158	lev 21:7	Priest does not marry a harlot
+negative	159	lev 21:7	Priest does not marry a disqualified woman
+negative	160	lev 21:7	Priest does not marry a divorced woman
+negative	161	lev 21:14	High priest does not marry a widow
+negative	162	lev 21:15	High priest: no relations with a widow
+negative	163	lev 10:6	Priests do not enter with uncut hair
+negative	164	lev 10:6	Priests do not enter with torn clothes
+negative	165	lev 10:7	Priests do not leave during the service
+negative	166	lev 21:1	Priest avoids the dead, except close relatives
+negative	167	lev 21:11	High priest does not enter with a corpse
+negative	168	lev 21:11	High priest avoids all contact with dead
+negative	169	deut 18:1	Levi takes no share of the Land
+negative	170	deut 18:1	Levi takes no share of the spoils
+negative	171	deut 14:1	Do not tear out hair for the dead
+negative	172	deut 14:7	Do not eat impure animals
+negative	173	lev 11:11	Do not eat impure fish
+negative	174	lev 11:13	Do not eat impure birds
+negative	175	deut 14:19	Do not eat winged insects
+negative	176	lev 11:41	Do not eat creatures that swarm on earth
+negative	177	lev 11:44	Do not eat creatures bred in decay
+negative	178	lev 11:42	Do not eat worms from fruit or seed
+negative	179	lev 11:43	Do not eat any swarming creature
+negative	180	deut 14:21	Do not eat an animal that died
+negative	181	exod 22:30	Do not eat a torn animal
+negative	182	deut 12:23	Do not eat a living animal's limb
+negative	183	gen 32:33	Do not eat the thigh sinew
+negative	184	lev 7:26	Do not eat blood
+negative	185	lev 7:23	Do not eat forbidden fat
+negative	186	exod 23:19	Do not cook meat in milk
+negative	187	exod 34:26	Do not eat meat cooked with milk
+negative	188	exod 21:28	Do not eat a condemned ox
+negative	189	lev 23:14	No bread from new grain before omer
+negative	190	lev 23:14	No parched new grain before omer
+negative	191	lev 23:14	No fresh new grain before omer
+negative	192	lev 19:23	Do not eat a tree's first years' fruit
+negative	193	deut 22:9	Do not eat mixed vineyard crops
+negative	194	deut 32:38	Do not drink wine poured to idols
+negative	195	lev 19:26	Do not be a glutton and drunkard
+negative	196	lev 23:29	Do not eat on Yom Kippur
+negative	197	exod 13:3	Do not eat leaven on Passover
+negative	198	exod 12:20	Do not eat mixtures with leaven on Passover
+negative	199	deut 16:3	No leaven after midday before Passover
+negative	200	exod 13:7	Let no leaven be seen on Passover
+negative	201	exod 12:19	Let no leaven be found on Passover
+negative	202	num 6:3	Nazirite does not drink wine
+negative	203	num 6:3	Nazirite does not eat fresh grapes
+negative	204	num 6:3	Nazirite does not eat raisins
+negative	205	num 6:4	Nazirite does not eat grape seeds
+negative	206	num 6:4	Nazirite does not eat grape skins
+negative	207	num 6:7	Nazirite does not touch the dead
+negative	208	num 6:6	Nazirite does not enter where dead lie
+negative	209	num 6:5	Nazirite does not shave
+negative	210	lev 23:22	Do not reap the whole field
+negative	211	lev 23:22	Do not gather fallen ears
+negative	212	lev 19:10	Do not strip the vineyard's small clusters
+negative	213	lev 19:10	Do not pick up fallen grapes
+negative	214	deut 24:19	Do not go back for forgotten sheaves
+negative	215	lev 19:19	Do not sow mixed seeds
+negative	216	deut 22:9	Do not sow grain in a vineyard
+negative	217	lev 19:19	Do not crossbreed animals
+negative	218	deut 22:10	Do not work two species together
+negative	219	deut 25:4	Do not muzzle a working animal
+negative	220	lev 25:4	Do not work land in seventh year
+negative	221	lev 25:4	Do not tend trees in seventh year
+negative	222	lev 25:5	Do not harvest seventh-year growth as usual
+negative	223	lev 25:5	Do not pick seventh-year fruit as usual
+negative	224	lev 25:11	Do not work land in the Jubilee
+negative	225	lev 25:11	Do not harvest Jubilee growth as usual
+negative	226	lev 25:11	Do not pick Jubilee fruit as usual
+negative	227	lev 25:23	Do not sell the Land for ever
+negative	228	lev 25:34	Do not change the Levites' open land
+negative	229	deut 12:19	Do not neglect the Levites
+negative	230	deut 15:2	Do not claim debts after seventh year
+negative	231	deut 15:9	Do not refuse loans before seventh year
+negative	232	deut 15:7	Do not refuse charity to the poor
+negative	233	deut 15:13	Do not send a freed servant away empty-handed
+negative	234	exod 22:24	Do not press a debtor who cannot pay
+negative	235	lev 25:37	Do not lend at interest
+negative	236	deut 23:20	Do not borrow at interest
+negative	237	exod 22:24	Do not take part in interest loans
+negative	238	lev 19:13	Do not delay a worker's wages
+negative	239	deut 24:10	Do not take a pledge by force
+negative	240	deut 24:12	Do not keep a pledge its owner needs
+negative	241	deut 24:17	Do not take a pledge from a widow
+negative	242	deut 24:6	Do not take food tools in pledge
+negative	243	exod 20:13	Do not kidnap
+negative	244	lev 19:11	Do not steal property
+negative	245	lev 19:13	Do not rob by force
+negative	246	deut 19:14	Do not move a land boundary
+negative	247	lev 19:13	Do not withhold what you owe
+negative	248	lev 19:11	Do not deny a debt or deposit
+negative	249	lev 19:11	Do not swear falsely about a debt
+negative	250	lev 25:14	Do not cheat in buying and selling
+negative	251	lev 25:17	Do not hurt others with words
+negative	252	exod 22:20	Do not hurt a convert with words
+negative	253	exod 22:20	Do not cheat a convert in trade
+negative	254	deut 23:16	Do not hand back a runaway slave
+negative	255	deut 23:17	Do not mistreat a runaway slave
+negative	256	exod 22:21	Do not afflict widow or orphan
+negative	257	lev 25:39	No degrading work for a Hebrew servant
+negative	258	lev 25:42	No slave-market sale of a Hebrew servant
+negative	259	lev 25:43	No needless harsh work for Hebrew servant
+negative	260	lev 25:53	Stop others from overworking a Hebrew servant
+negative	261	-	Do not sell a Hebrew maidservant onward
+negative	262	exod 21:10	Do not deprive a Hebrew maidservant wife
+negative	263	deut 21:14	Do not sell the captive wife
+negative	264	deut 21:14	Do not enslave the captive wife
+negative	265	exod 20:14	Do not scheme for what others own
+negative	266	deut 5:18	Do not long for what others own
+negative	267	deut 23:26	Worker does not eat while working
+negative	268	deut 23:25	Worker does not take more than eaten
+negative	269	deut 22:3	Do not ignore lost property
+negative	270	exod 23:5	Do not abandon someone with a fallen load
+negative	271	lev 19:35	Do not cheat in measures
+negative	272	deut 25:13	Do not own false weights
+negative	273	lev 19:15	Judge does not pervert justice
+negative	274	exod 23:8	Judge does not take bribes
+negative	275	lev 19:15	Judge does not favour the great
+negative	276	deut 1:17	Judge does not fear a violent party
+negative	277	exod 23:3	Judge does not favour the poor
+negative	278	exod 23:6	Judge is not biased against a sinner
+negative	279	deut 19:13	Judge does not pity one who killed
+negative	280	deut 24:17	No unfair judgment of converts and orphans
+negative	281	exod 23:1	Do not hear one side alone
+negative	282	exod 23:2	No conviction by a majority of one
+negative	283	exod 23:2	Judge does not just follow a colleague
+negative	284	deut 1:17	Do not appoint an unlearned judge
+negative	285	exod 20:13	Do not give false testimony
+negative	286	exod 23:1	Do not accept a wicked person's testimony
+negative	287	deut 24:16	Do not accept relatives' testimony
+negative	288	deut 19:15	No conviction on one witness
+negative	289	exod 20:13	Do not murder
+negative	290	exod 23:7	No conviction on circumstantial evidence
+negative	291	num 35:30	Witness does not act as judge
+negative	292	num 35:12	No execution without a court trial
+negative	293	deut 25:12	Do not spare a pursuer
+negative	294	deut 22:26	Do not punish someone who was forced
+negative	295	num 35:32	No ransom for an accidental killer
+negative	296	num 35:31	No ransom for a murderer
+negative	297	lev 19:16	Do not stand by while life is endangered
+negative	298	deut 22:8	Do not leave dangers in your home
+negative	299	lev 19:14	Do not mislead with bad advice
+negative	300	deut 25:3	Do not exceed the set lashes
+negative	301	lev 19:16	Do not carry tales
+negative	302	lev 19:17	Do not hate in your heart
+negative	303	lev 19:17	Do not shame another person
+negative	304	lev 19:18	Do not take revenge
+negative	305	lev 19:18	Do not hold a grudge
+negative	306	deut 22:6	Do not take mother bird with young
+negative	307	lev 13:33	Do not shave a scalp affliction
+negative	308	deut 24:8	Do not remove signs of skin affliction
+negative	309	deut 21:4	Do not farm the heifer's valley
+negative	310	exod 22:17	Do not let a sorcerer live
+negative	311	deut 24:5	Do not burden a new groom
+negative	312	deut 17:11	Do not depart from the sages' ruling
+negative	313	deut 13:1	Do not add to the Torah
+negative	314	deut 13:1	Do not take away from the Torah
+negative	315	exod 22:27	Do not curse a judge
+negative	316	exod 22:27	Do not curse a ruler
+negative	317	lev 19:14	Do not curse any Israelite
+negative	318	exod 21:17	Do not curse father or mother
+negative	319	exod 21:15	Do not strike father or mother
+negative	320	exod 20:10	Do not work on the Sabbath
+negative	321	exod 16:29	Do not travel beyond the Sabbath limit
+negative	322	exod 35:3	No court punishments on the Sabbath
+negative	323	exod 12:16	No work on Passover's first day
+negative	324	lev 23:8	No work on Passover's seventh day
+negative	325	lev 23:21	No work on Shavuot
+negative	326	lev 23:25	No work on the first of Tishrei
+negative	327	lev 23:35	No work on Sukkot's first day
+negative	328	lev 23:36	No work on Sukkot's eighth day
+negative	329	lev 23:28	No work on Yom Kippur
+negative	330	lev 18:7	No relations with one's mother
+negative	331	lev 18:8	No relations with father's wife
+negative	332	lev 18:9	No relations with a sister
+negative	333	lev 18:11	No relations with father's wife's daughter
+negative	334	lev 18:10	No relations with son's daughter
+negative	335	lev 18:10	No relations with daughter's daughter
+negative	336	lev 18:10	No relations with one's daughter
+negative	337	lev 18:17	No relations with a woman and her daughter
+negative	338	lev 18:17	Nor with a woman and son's daughter
+negative	339	lev 18:17	Nor with a woman and daughter's daughter
+negative	340	lev 18:12	No relations with father's sister
+negative	341	lev 18:13	No relations with mother's sister
+negative	342	lev 18:14	No relations with father's brother's wife
+negative	343	lev 18:15	No relations with son's wife
+negative	344	lev 18:16	No relations with brother's wife
+negative	345	lev 18:18	No relations with a living wife's sister
+negative	346	lev 18:19	No relations during menstrual impurity
+negative	347	lev 18:20	No relations with another man's wife
+negative	348	lev 18:23	Men: no relations with animals
+negative	349	lev 18:23	Women: no relations with animals
+negative	350	lev 18:22	No male same-sex relations
+negative	351	lev 18:7	No relations with one's father
+negative	352	lev 18:14	No relations with father's brother
+negative	353	lev 18:6	No intimate touch with forbidden relatives
+negative	354	deut 23:3	Child of forbidden union: marriage limits
+negative	355	deut 23:18	No relations without contract and marriage
+negative	356	deut 24:4	No taking back a divorced, remarried wife
+negative	357	deut 25:5	Levirate widow does not marry an outsider
+negative	358	deut 22:29	No divorce for one who forced her
+negative	359	deut 22:19	No divorce for the slandering husband
+negative	360	deut 23:2	Man with crushed organs: marriage limits
+negative	361	lev 22:24	Do not castrate any male creature
+negative	362	deut 17:15	Do not appoint a foreign king
+negative	363	deut 17:16	King does not keep many horses
+negative	364	deut 17:17	King does not take many wives
+negative	365	deut 17:17	King does not amass great wealth

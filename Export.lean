@@ -6,8 +6,8 @@ import TorahLean
 /-!
   Writes the website's data from the proved Lean code.
 
-    lake exe export          -- docs/cases.json: the order of heirs and every division, 1–12 heirs per class
-    lake exe export verses   -- docs/verses.json: the cited verses in both translations
+    lake exe export          -- docs/inheritance/cases.json: the order of heirs and every division, 1–12 heirs per class
+    lake exe export verses   -- docs/inheritance/verses.json: the cited verses in both translations
     lake exe export differences -- results/differences.csv: every case where the encoded readings differ
 -/
 open TorahLean.Inheritance TorahLean.Text

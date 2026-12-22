@@ -1,10 +1,29 @@
+# SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+# SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 name: Lean proofs
 on:
   pull_request:
+    paths:
+      - "**.lean"
+      - "data/**"
+      - "docs/**"
+      - "tools/**"
+      - "README.md"
+      - "start.sh"
+      - "lakefile.toml"
+      - "lake-manifest.json"
+      - "lean-toolchain"
+      - ".github/workflows/lean.yml"
   workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
@@ -12,5 +31,5 @@ jobs:
           build: true
           test: false
           lint: false
-      - name: Hashes, generated files, text round trip, audit and lint
+      - name: Pinned texts, readings, wording, axioms and site data
         run: bash tools/ci.sh
