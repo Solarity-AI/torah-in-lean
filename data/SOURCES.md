@@ -17,10 +17,10 @@ Each text is pinned: `tools/pin.py` compares its SHA-256 hash with this page and
 
 ## The 613 commandments
 
-| File | What it holds | Source |
-| --- | --- | --- |
-| data/commandments/maimonides.tsv | 248 positive and 365 negative entries: number, verse and a short title of our own | [Sefer HaMitzvot](https://www.sefaria.org/Sefer_HaMitzvot%2C_Positive_Commandments) by Maimonides; 18 entries name no single verse |
-| data/commandments/nachmanides.tsv | The entries Nachmanides takes out and adds | [The conclusion of his notes](https://www.sefaria.org/Hasagot_HaRamban_on_Sefer_HaMitzvot%2C_Conclusion.2) and his 2 essays on what was left out |
+| File | What it holds | Source | SHA-256 |
+| --- | --- | --- | --- |
+| data/commandments/maimonides.tsv | 248 positive and 365 negative entries: number, verse and a short title of our own | [Sefer HaMitzvot](https://www.sefaria.org/Sefer_HaMitzvot%2C_Positive_Commandments) by Maimonides; 18 entries name no single verse | 076231a4aa2a7be0463338d6a88bff87abd777411e0a0bcd34476ba64e50e2ff |
+| data/commandments/nachmanides.tsv | The entries Nachmanides takes out and adds | [The conclusion of his notes](https://www.sefaria.org/Hasagot_HaRamban_on_Sefer_HaMitzvot%2C_Conclusion.2) and his 2 essays on what was left out | ee43d0b2274c465761b6c892333055b8ebde38e31ff1f83a9d21ded1ccc5bcdd |
 
 The titles are labels, not quotations, and no 2nd reader has checked them yet.
 
@@ -28,8 +28,8 @@ The titles are labels, not quotations, and no 2nd reader has checked them yet.
 
 | File | Translation | License | SHA-256 |
 | --- | --- | --- | --- |
-| `data/verses/jps1917.tsv` | The Holy Scriptures: A New Translation (JPS 1917) | Public domain | `010d5b3ff24d1225fa7c090375aa57a23d733a273210558552919fe5b67822c7` |
-| `data/verses/web.tsv` | World English Bible (WEB) | Public domain | `368db0bb197c7b621a84a96beebeede42aff9e4b1a0ab1407449de1b66a68dee` |
+| data/verses/jps1917.tsv | The Holy Scriptures: A New Translation (JPS 1917) | Public domain | 010d5b3ff24d1225fa7c090375aa57a23d733a273210558552919fe5b67822c7 |
+| data/verses/web.tsv | World English Bible (WEB) | Public domain | 368db0bb197c7b621a84a96beebeede42aff9e4b1a0ab1407449de1b66a68dee |
 
 JPS 1917 was downloaded from the Sefaria API (https://www.sefaria.org/api/v3/texts/Numbers.27.8-11), version "The Holy Scriptures: A New Translation (JPS 1917)", which Sefaria marks as public domain.
 
@@ -39,7 +39,7 @@ Each file holds 1 verse per line: book, chapter, verse, text, separated by tabs.
 
 The text is stored exactly as served, with HTML tags removed and white space collapsed; nothing else is changed (JPS 1917's typesetting, such as "fathers’houses" in Numbers 36:1, is kept).
 
-`python3 tools/fetch_verses.py` downloads the files again; `python3 tools/fetch_verses.py --check` checks the hashes above, and CI runs it.
+`python3 tools/inheritance/fetch_verses.py` downloads the files again; `python3 tools/inheritance/fetch_verses.py --check` checks the hashes above, and CI runs it.
 
 The Hebrew text is not stored here: read it at https://www.sefaria.org/Numbers.27.8 (Numbers 27), https://www.sefaria.org/Numbers.36.6 (Numbers 36) and https://www.sefaria.org/Deuteronomy.21.15 (Deuteronomy 21).
 

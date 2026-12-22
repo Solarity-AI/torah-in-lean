@@ -31,12 +31,14 @@ def main() -> int:
         for b, chs in sorted(data.items()):
             parts = []
             # `codes` files are large, so each chapter is a module of its own.
-            groups = [[c] for c in chs] if form == "codes" else [list(chs)]
+            groups = [[c] for c in chs if chs[c][1]] if form == "codes" else [list(chs)]
             for g in groups:
                 leaf = f"B{b + 1}" + (f"C{g[0]}" if form == "codes" else "")
                 ns = f"{LIB}.{mod}"
                 body = []
                 for c in g:
+                    if not chs[c][1]:
+                        continue  # a chapter the book does not hold
                     kind = "List Scripture.Codes" if form == "codes" else "List String"
                     row = codes if form == "codes" else lean_str
                     body.append(f"def b{b + 1}c{c} : {kind} := [\n" + ",\n".join(row(v) for v in chs[c][1]) + "]\n")
@@ -44,7 +46,10 @@ def main() -> int:
                     f"{SPDX}\n{HEAD % tid}\nimport Scripture.Kernel.Text\nnamespace {ns}\n"
                     + ("set_option maxRecDepth 100000\n\n" if form == "codes" else "\n") + "\n".join(body) + f"\nend {ns}\n")
                 imports.append(f"import {LIB}.generated.Text.{mod}.{leaf}")
-            for c, (start, _) in chs.items():
+            for c, (start, verses) in chs.items():
+                if not verses:
+                    parts.append(f"⟨{start}, []⟩")
+                    continue
                 v = f"{mod}.b{b + 1}c{c}"
                 parts.append(f"⟨{start}, {v + '.map Scripture.Codes.toText' if form == 'codes' else v}⟩")
             books.append("[" + ", ".join(parts) + "]")
@@ -67,7 +72,7 @@ def main() -> int:
                           f"{', except the chapters named in `own`' if own else ''}. -/\n"
                           f"theorem {ident}_matches : {ident}.matchesCanon canon = true := by decide +kernel\n")
         if form == "codes":
-            rows = ["[" + ", ".join(f"⟨{s}, {mod}.b{b + 1}c{c}⟩" for c, (s, _) in chs.items()) + "]"
+            rows = ["[" + ", ".join(f"⟨{s}, {f'{mod}.b{b + 1}c{c}' if vs else '[]'}⟩" for c, (s, vs) in chs.items()) + "]"
                     for b, chs in sorted(data.items())]
             proofs.append(f"/-- The letters of `{ident}`: for each book, each chapter's opening verse number and verses. -/\n"
                           f"def {ident}Codes : List (List (Nat × List Codes)) := [\n  " + ",\n  ".join(rows) + "]\n")
