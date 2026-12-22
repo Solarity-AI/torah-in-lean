@@ -53,9 +53,15 @@ def absent(tid: str) -> list[tuple[int, int, int]]:
     return sorted(parse_ref(x) for t in CONFIG["texts"] if t["id"] == tid for x in t.get("absent", []) + t.get("joined", []))
 
 
+def skipped(b: int) -> set[int]:
+    """The chapters a book of data/repo.json does not hold, such as "skip": ["1-27", "52"] for a book that opens at chapter 28."""
+    ends = [x.split("-") for x in CONFIG["books"][b].get("skip", [])]
+    return {c for e in ends for c in range(int(e[0]), int(e[-1]) + 1)}
+
+
 def chapters(tid: str) -> dict[int, dict[int, tuple[int, list[str]]]]:
     """book -> chapter -> (opening verse, verses). Verse numbers must run without a gap, except at the
-    verses that data/repo.json lists as "absent" or "joined"; those are ""."""
+    verses that data/repo.json lists as "absent" or "joined"; those are "". A skipped chapter is there with no verses."""
     out: dict[int, dict[int, tuple[int, list[str]]]] = {}
     rows = load_text(tid)
     gone = absent(tid)
@@ -68,6 +74,8 @@ def chapters(tid: str) -> dict[int, dict[int, tuple[int, list[str]]]]:
     for (b, c, v), verse in rows:
         book = out.setdefault(b, {})
         if c not in book:
+            while len(book) + 1 < c and len(book) + 1 in skipped(b):
+                book[len(book) + 1] = (1, [])
             if c != len(book) + 1:
                 raise SystemExit(f"❌ {tid}: {BOOKS[b]} chapter {c} is out of order")
             book[c] = (v, [])

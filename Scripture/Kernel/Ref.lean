@@ -49,6 +49,9 @@ def Ref.valid (c : Canon) (r : Ref) : Bool :=
 def Ref.key (c : Canon) (r : Ref) : String :=
   s!"{((c[r.book]?).map (·.id)).getD "?"} {r.chapter}:{r.verse}"
 
+/-- The chapters that hold verses. A book that opens at chapter 28 has empty chapters 1 to 27. -/
+def Book.filled (b : Book) : List Chapter := b.chapters.filter (·.count != 0)
+
 def Book.verses (b : Book) : Nat := b.chapters.foldl (fun n ch => n + ch.count) 0
 
 def Canon.verses (c : Canon) : Nat := c.foldl (fun n b => n + b.verses) 0

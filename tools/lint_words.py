@@ -24,6 +24,8 @@ SHARED = ["barbaric", "primitive religion", "true religion", "false religion", "
           "superstition", "superstitious", "proves god", "disproves god", "the correct reading is",
           "the wrong reading"]
 EXEMPT = {"tools/lint_words.py", "tools/lint_allow.txt", "data/repo.json"}
+# A pinned text keeps its words: its Lean files are skipped below, and so are the verses the site quotes from it.
+QUOTED = re.compile(r'"verse": "(?:[^"\\]|\\.)*"')
 SUFFIX = {".md", ".lean", ".json", ".jsonl", ".html", ".css", ".js", ".py", ".sh", ".csv", ".txt", ".toml", ".yml"}
 
 
@@ -39,7 +41,10 @@ def main() -> int:
         if not f or f in EXEMPT or p.suffix not in SUFFIX or "/generated/Text/" in f or not p.exists():
             continue
         n += 1
-        for i, line in enumerate(p.read_text(encoding="utf-8", errors="replace").split("\n"), 1):
+        text = p.read_text(encoding="utf-8", errors="replace")
+        if f == "docs/site.json":
+            text = QUOTED.sub('"verse": ""', text)
+        for i, line in enumerate(text.split("\n"), 1):
             m = pat.search(line)
             if m and line.strip() not in allow:
                 hits.append(f"{f}:{i}: {m.group(0)!r}")

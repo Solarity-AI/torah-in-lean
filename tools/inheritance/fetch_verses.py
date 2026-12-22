@@ -90,7 +90,7 @@ def sha(p: Path) -> str:
 
 def pinned():
     txt = (ROOT / "data" / "SOURCES.md").read_text(encoding="utf-8")
-    return dict(re.findall(r"`data/verses/([\w.]+)`.*?`([0-9a-f]{64})`", txt))
+    return dict(re.findall(r"^\| data/verses/([\w.]+) \|.*\| ([0-9a-f]{64}) \|$", txt, re.M))
 
 
 def main() -> int:

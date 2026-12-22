@@ -66,13 +66,13 @@ def site (r : Repo) : String :=
   let readings := r.topics.flatMap (·.readings)
   "{\n" ++ ",\n".intercalate ([
     ("totals", obj [("verses", toString r.canon.verses),
-      ("chapters", toString (r.canon.foldl (fun n b => n + b.chapters.length) 0)),
+      ("chapters", toString (r.canon.foldl (fun n b => n + b.filled.length) 0)),
       ("books", toString r.canon.length), ("topics", toString r.topics.length),
       ("readings", toString readings.length),
       ("agreed", toString (readings.filter (·.check == .agreed)).length),
       ("tensions", toString (r.topics.flatMap (·.tensions)).length)]),
     ("books", arr (r.canon.map fun b => obj [("id", str b.id), ("name", str b.name),
-      ("chapters", toString b.chapters.length), ("verses", toString b.verses)])),
+      ("chapters", toString b.filled.length), ("verses", toString b.verses)])),
     ("texts", arr (r.texts.map fun t => obj [("id", str t.id), ("name", str t.name),
       ("language", str t.language), ("units", toString t.verseCount)])),
     ("schools", arr (r.schools.map fun s => obj [("id", str s.id), ("name", str s.name)])),
