@@ -27,8 +27,29 @@ def leap (y : Nat) : Bool := decide (y % 4 = 0 ∧ (y % 100 ≠ 0 ∨ y % 400 = 
 def start (y : Nat) : Nat := 1721060 + 365 * y + (y + 3) / 4 + (y + 399) / 400 - (y + 99) / 100
 
 theorem start_succ (y : Nat) : start (y + 1) = start y + (365 + (leap y).toNat) := by
+  have a : (y + 1 + 3) / 4 = (y + 3) / 4 + if y % 4 = 0 then 1 else 0 := by split <;> omega
+  have b : (y + 1 + 99) / 100 = (y + 99) / 100 + if y % 100 = 0 then 1 else 0 := by split <;> omega
+  have c : (y + 1 + 399) / 400 = (y + 399) / 400 + if y % 400 = 0 then 1 else 0 := by split <;> omega
+  have small : (y + 99) / 100 ≤ y + 1 := by omega
+  have p : y % 100 = 0 → y % 4 = 0 := by omega
+  have q : y % 400 = 0 → y % 100 = 0 := by omega
   unfold start leap
-  rw [toNat_decide]; split <;> omega
+  rw [toNat_decide, a, b, c]
+  generalize (y + 3) / 4 = A
+  generalize (y + 99) / 100 = B at small
+  generalize (y + 399) / 400 = C
+  generalize y % 400 = n at q
+  generalize y % 100 = m at p q
+  generalize y % 4 = k at p
+  clear a b c
+  -- 1 case at a time keeps this fast: every split at once would be 16 cases
+  by_cases h : n = 0
+  · have := q h; have := p this; simp [*]; omega
+  by_cases h1 : m = 0
+  · have := p h1; simp [*]; omega
+  by_cases h4 : k = 0
+  · simp [*]; omega
+  · simp [*]; omega
 
 end Gregorian
 
@@ -89,7 +110,15 @@ theorem start_succ (y : Nat) : start (y + 1) = start y + (365 + (leap y).toNat) 
   generalize y % 100 = m at p q r
   generalize y % 4 = k at p
   clear a b c d
-  split <;> split <;> split <;> split <;> split <;> omega
+  by_cases h2 : n = 200
+  · have := q h2; have := p this; subst h2; simp [*]; omega
+  by_cases h6 : n = 600
+  · have := r h6; have := p this; subst h6; simp [*]; omega
+  by_cases h1 : m = 0
+  · have := p h1; simp [*]; omega
+  by_cases h4 : k = 0
+  · simp [*]; omega
+  · simp [*]; omega
 
 end RevisedJulian
 
