@@ -69,7 +69,8 @@ def main() -> int:
     page = {k: CONFIG[k] for k in ("title", "lead", "tradition", "repo", "books", "schools")}
     page["proved"], page["notProved"] = proved, unproved
     page["pages"] = CONFIG.get("pages", [])  # the repo's own extra pages: [{"title", "path"}]
-    page["texts"] = [{k: t[k] for k in ("id", "name", "language", "license", "source")} for t in CONFIG["texts"]]
+    page["texts"] = [{k: t[k] for k in ("id", "name", "language", "license", "source", "own_numbers", "absent") if k in t}
+                     for t in CONFIG["texts"]]
     shell = (ROOT / "tools/page.html").read_text(encoding="utf-8")
     for key in ("title", "lead", "site"):
         shell = shell.replace("{{" + key + "}}", html.escape(CONFIG[key]))

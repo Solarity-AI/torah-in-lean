@@ -88,7 +88,7 @@ def dump (r : Repo) (t : Text) (out : IO.FS.Stream) : IO Unit := do
     for ch in book do
       let mut v := ch.start
       for s in ch.verses do
-        out.putStrLn (Ref.key r.canon ⟨b, c, v⟩ ++ "\t" ++ s)
+        if !t.absent.contains (b, c, v) then out.putStrLn (Ref.key r.canon ⟨b, c, v⟩ ++ "\t" ++ s)
         v := v + 1
       c := c + 1
     b := b + 1

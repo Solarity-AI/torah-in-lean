@@ -58,6 +58,6 @@ def Text.ownNumber (t : Text) (r : Ref) : Bool :=
 def Text.verse? (t : Text) (r : Ref) : Option String := do
   let b ← t.books[r.book]?
   let ch ← b[r.chapter - 1]?
-  if t.aligned && !t.ownNumber r && r.chapter ≥ 1 && r.verse ≥ ch.start then ch.verses[r.verse - ch.start]? else none
+  if t.aligned && !t.ownNumber r && !t.absent.contains (r.book, r.chapter, r.verse) && r.chapter ≥ 1 && r.verse ≥ ch.start then ch.verses[r.verse - ch.start]? else none
 
 end Scripture

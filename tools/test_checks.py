@@ -5,6 +5,7 @@
 
   python3 tools/test_checks.py
 """
+import json
 import re
 import shutil
 import subprocess
@@ -69,6 +70,15 @@ class Files(unittest.TestCase):
         self.assertEqual(self.check("tools/pin.py"), 1)
         self.assertEqual(self.check("tools/gen_text.py", "--check"), 1)
 
+    def test_a_verse_listed_as_absent_must_be_absent(self):
+        text = (self.dir / f"data/text/{CONFIG['canon_text']}.tsv").read_text(encoding="utf-8")
+        ref = next(l for l in text.split("\n") if l and not l.startswith("#")).split("\t")[0]
+        repo = self.dir / "data/repo.json"
+        config = json.loads(repo.read_text(encoding="utf-8"))
+        next(t for t in config["texts"] if t["id"] == CONFIG["canon_text"])["absent"] = [ref]
+        repo.write_text(json.dumps(config, ensure_ascii=False), encoding="utf-8")
+        self.assertEqual(self.check("tools/gen_text.py", "--check"), 1)
+
     def test_a_verse_that_does_not_exist_fails(self):
         self.assertEqual(self.check("tools/check_readings.py"), 0)
         ref = re.search(r'"verses": \["([^"]+)"', self.topic().read_text(encoding="utf-8"))[1]
@@ -88,6 +98,17 @@ class Files(unittest.TestCase):
         self.assertEqual(self.check("tools/gen_docs.py", "--check"), 0)
         self.change(self.dir / "data/claims.json", '"theorem": "', '"theorem": "Nowhere.no_such_')
         self.assertEqual(self.check("tools/gen_docs.py", "--check"), 1)
+
+
+class Page(unittest.TestCase):
+    def test_a_table_fits_a_phone(self):
+        """On a phone a row becomes a small card: each cell names its column, and a date never breaks."""
+        js, css = ((ROOT / "docs" / f).read_text(encoding="utf-8") for f in ("app.js", "style.css"))
+        self.assertIn('"scroll stack"', js)
+        self.assertIn("td.dataset.label = columns[i]", js)
+        self.assertIn('el("span", "whole", x)', js)
+        self.assertRegex(css, r"\.stack td::before \{[^}]*attr\(data-label\)")
+        self.assertRegex(css, r"\.whole \{ white-space: nowrap; \}")
 
 
 if __name__ == "__main__":

@@ -57,6 +57,7 @@ table { border-collapse: collapse; width: 100%; }
 th, td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); }
 th { color: var(--gold); }
 td { font-variant-numeric: lining-nums tabular-nums; }
+.whole { white-space: nowrap; }
 .controls { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; margin: 12px 0; }
 .field { display: grid; gap: 6px; }
 .field span { color: var(--muted); }
@@ -69,7 +70,7 @@ input { width: 100%; }
 .verse { border-left: 3px solid var(--gold); padding-left: 14px; }
 .verse b { color: var(--gold); margin-right: 8px; }
 .verse p + p { margin-top: 4px; color: var(--muted); }
-.verse p:not(:lang(en)) { font-size: 1.125em; font-family: Manrope, "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", "Noto Serif Hebrew", "Arial Hebrew", "Noto Sans", sans-serif; }
+.verse p:not(:lang(en)) { font-size: 1.125em; font-family: Manrope, "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", "Noto Serif Hebrew", "Arial Hebrew", "Noto Sans", "Segoe UI", sans-serif; }
 .readings { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
 .reading { background: var(--surface); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
 .reading h3 { font-size: 1.15rem; }
@@ -87,5 +88,6 @@ footer { margin-top: var(--section); padding-top: 20px; border-top: 1px solid va
   .field { flex: 1 1 140px; } .grow { flex-basis: 100%; }
   .stack thead { display: none; }
   .stack tr { display: grid; padding: 10px 0; border-bottom: 1px solid var(--line); }
-  .stack td { border: 0; padding: 2px 0; overflow-wrap: anywhere; }
+  .stack td { border: 0; padding: 3px 0; overflow-wrap: anywhere; }
+  .stack td::before { content: attr(data-label); display: block; color: var(--gold); font-weight: 700; }
 }

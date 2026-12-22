@@ -31,6 +31,7 @@
   h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; letter-spacing: -.01em; }
   .wrap { max-width: 1160px; margin: 0 auto; padding: 56px 32px 104px; }
   header { margin-bottom: 40px; }
+  .home { display: inline-block; margin-bottom: 20px; font-weight: 600; }
   .emblem { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center;
     background: #0b1f1a; border: 1px solid var(--line); padding: 8px; margin-bottom: 28px; }
   h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.08; margin: 0 0 20px; max-width: 920px; }
@@ -77,7 +78,7 @@
   .tile .who { color: var(--muted); font-size: var(--small); }
   .tile .frac { font-size: 38px; font-weight: 800; color: var(--amber); line-height: 1.2; margin: 6px 0; }
   .tile .pct { font-size: 14px; color: var(--mint); }
-  .tile .note { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .tile .note { font-size: 14px; color: var(--muted); margin-top: 8px; }
   .src { margin-top: 18px; color: var(--muted); font-size: var(--small); }
   details { border-radius: 16px; background: rgba(255,255,255,.035); border: 1px solid var(--line);
     padding: 20px 24px; margin-bottom: 14px; }
@@ -92,11 +93,11 @@
   summary .tag.t-ref { color: var(--amber); } summary .tag.t-plain { color: var(--sky); } summary .tag.t-mishnah { color: var(--olive); } summary .tag.t-thirds { color: var(--apricot); }
   details > p, details > table, details > .verses { margin-top: 16px; }
   .verses { display: grid; gap: 14px; }
-  .verse { display: grid; grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1fr); gap: 18px; padding: 14px 0;
+  .verse { display: grid; grid-template-columns: 160px minmax(0, 1fr) minmax(0, 1fr); gap: 18px; padding: 14px 0;
     border-bottom: 1px solid var(--line); }
   .verse:last-child { border-bottom: 0; }
   .verse .vref { color: var(--amber); font-weight: 700; font-size: 15px; }
-  .verse .tr { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); display: block; margin-bottom: 4px; }
+  .verse .tr { font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); display: block; margin-bottom: 4px; }
   .table-wrap { overflow-x: auto; }
   table { border-collapse: collapse; width: 100%; font-size: var(--small); }
   th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -104,7 +105,7 @@
   code { background: rgba(255,255,255,.1); color: #e6f0ea; padding: 2px 7px; border-radius: 6px; font-size: 14px; overflow-wrap: anywhere; }
   a { color: var(--sky); }
   .muted { color: var(--muted); }
-  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 14px; font-weight: 600; }
   .pill.plain { background: rgba(142,202,230,.15); color: var(--sky); }
   .pill.mishnah { background: rgba(181,217,156,.15); color: var(--olive); }
   .pill.thirds { background: rgba(244,162,97,.15); color: var(--apricot); }
@@ -123,7 +124,7 @@
     table.cards tr:first-child { display: none; }
     table.cards tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
     table.cards td { border: 0; padding: 4px 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 12px; letter-spacing: .08em;
+    table.cards td::before { content: attr(data-label); display: block; font-size: 14px; letter-spacing: .04em;
       text-transform: uppercase; color: var(--amber); margin-bottom: 2px; }
     summary { flex-direction: column; gap: 6px; padding-right: 28px; position: relative; font-size: 17px; }
     summary::after { position: absolute; right: 0; top: 0; }
@@ -150,6 +151,7 @@
 <div class="wrap">
   <header>
     <a href="https://solarityai.com" class="emblem"><img src="../assets/solarity-ai-logo.png" alt="Solarity AI" width="48" height="48"></a>
+    <p style="margin:0"><a class="home" href="../">Torah in Lean: the texts, proofs and readings</a></p>
     <h1>Torah in Lean: <span>the order of heirs</span>, checked by a proof assistant</h1>
     <p class="lead">The inheritance law of Numbers 27:8–11, Numbers 36:6–9 and Deuteronomy 21:15–17, written in Lean 4.
       Lean proves that for every family, with any number of heirs, the verses name exactly 1 class of heirs and the shares add up to the whole estate.</p>

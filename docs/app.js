@@ -22,13 +22,26 @@ function card(title, count, body, open) {
   d.open = Boolean(open);
   return d;
 }
+/** Text whose dates (2026-04-02) never break across 2 lines. */
+function dated(c) {
+  if (typeof c !== "string") return [c];
+  return c.split(/(\d{4}-\d{2}-\d{2})/).filter(Boolean).map((x) => /^\d{4}-/.test(x) ? el("span", "whole", x) : x);
+}
+/** On a phone each row becomes a small card, where every cell carries the name of its column. */
 function table(columns, rows) {
-  const row = (cells, tag) => el("tr", "", ...cells.map((c) => el(tag, "", c)));
-  return el("div", "scroll", el("table", "", el("thead", "", row(columns, "th")), el("tbody", "", ...rows.map((r) => row(r, "td")))));
+  const cell = (c, i) => { const td = el("td", "", ...dated(c)); td.dataset.label = columns[i]; return td; };
+  return el("div", "scroll stack", el("table", "", el("thead", "", el("tr", "", ...columns.map((c) => el("th", "", c)))),
+    el("tbody", "", ...rows.map((r) => el("tr", "", ...r.map(cell))))));
 }
 const many = (n, one, more) => `${n.toLocaleString("en-US")} ${n === 1 ? one : more}`;
 
-function verses(site, keys) {
+/** Why a pinned text shows nothing at a verse: it leaves the verse out, or numbers it in its own way. */
+function missing(page, site, key) {
+  const has = new Set((site.verses[key] || []).map((v) => v.text));
+  return page.texts.filter((t) => !has.has(t.id) && (t.absent || t.own_numbers)).map((t) =>
+    el("p", "meta", t.absent && t.absent.includes(key) ? `${t.name}: this edition leaves the verse out` : `${t.name}: numbers this verse in its own way`));
+}
+function verses(page, site, keys) {
   const names = Object.fromEntries(site.texts.map((t) => [t.id, t]));
   return el("div", "verses", ...keys.map((k) => {
     const shown = (site.verses[k] || []).map((v, i) => {
@@ -38,7 +51,7 @@ function verses(site, keys) {
       p.title = names[v.text].name;
       return p;
     });
-    return el("div", "verse", ...(shown.length ? shown : [el("p", "", el("b", "", k))]));
+    return el("div", "verse", ...(shown.length ? shown : [el("p", "", el("b", "", k))]), ...missing(page, site, k));
   }));
 }
 function reading(site, r) {
@@ -66,7 +79,7 @@ function start(site, page) {
   const rest = page.proved.filter((c) => !c.headline);
   if (rest.length) {
     const rows = rest.map((c) => [c.claim, el("code", "", c.theorem), file(c)]);
-    $("limits").before(card("More proven claims", many(rest.length, "claim", "claims"), el("div", "card-body stack", table(["Claim", "Theorem", "File"], rows))));
+    $("limits").before(card("More proven claims", many(rest.length, "claim", "claims"), el("div", "card-body", table(["Claim", "Theorem", "File"], rows))));
   }
   $("limits-count").textContent = many(page.notProved.length, "limit", "limits");
   $("limits-body").append(table(["Not proven", "Why"], page.notProved.map((c) => [c.claim, c.why])));
@@ -78,6 +91,8 @@ function start(site, page) {
   $("sources").append(...page.texts.map((x) => {
     const n = site.texts.find((s) => s.id === x.id).units;
     return card(x.name, many(n, "line", "lines"), el("div", "card-body", el("p", "", `License: ${x.license}`), el("p", "", link(x.source, x.source)),
+      x.own_numbers ? el("p", "", `This text counts its verses in its own way from ${x.own_numbers.join(", ")} to the end of that chapter.`) : null,
+      x.absent ? el("p", "", `This edition leaves out ${many(x.absent.length, "verse", "verses")}: ${x.absent.join(", ")}.`) : null,
       el("p", "muted", "The full text is pinned in the repo. This page shows only the verses the topics name.")));
   }));
 
@@ -112,7 +127,7 @@ function start(site, page) {
         words.every((w) => has(x, r, w)));
       if (!hits.length) continue;
       found += hits.length;
-      const body = el("div", "card-body", el("p", "", x.summary), verses(site, x.keyVerses),
+      const body = el("div", "card-body", el("p", "", x.summary), verses(page, site, x.keyVerses),
         el("div", "readings", ...[...hits].sort(order).map((r) => reading(site, r))),
         ...x.tensions.map((n) => el("p", "tension", `Apparent tension: ${n.summary}`,
           ...n.resolutions.map((s) => el("span", "meta", ` Resolved by ${s.kind}: ${s.note}`)))));

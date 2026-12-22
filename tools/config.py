@@ -47,10 +47,24 @@ def load_text(tid: str) -> list[tuple[tuple[int, int, int], str]]:
     return rows
 
 
+def absent(tid: str) -> list[tuple[int, int, int]]:
+    """The verses this edition leaves out, as data/repo.json lists them."""
+    return sorted(parse_ref(x) for t in CONFIG["texts"] if t["id"] == tid for x in t.get("absent", []))
+
+
 def chapters(tid: str) -> dict[int, dict[int, tuple[int, list[str]]]]:
-    """book -> chapter -> (opening verse, verses). Verse numbers must run without a gap."""
+    """book -> chapter -> (opening verse, verses). Verse numbers must run without a gap, except at the
+    verses that data/repo.json lists as "absent" because the edition leaves them out; those are ""."""
     out: dict[int, dict[int, tuple[int, list[str]]]] = {}
-    for (b, c, v), verse in load_text(tid):
+    rows = load_text(tid)
+    gone = absent(tid)
+    if both := {r for r, _ in rows} & set(gone):
+        raise SystemExit(f"❌ {tid}: listed as absent but in the file: {sorted(both)}")
+    if gone:
+        if [r for r, _ in rows] != sorted(r for r, _ in rows):
+            raise SystemExit(f"❌ {tid}: the verses are out of order")
+        rows = sorted(rows + [(r, "") for r in gone])
+    for (b, c, v), verse in rows:
         book = out.setdefault(b, {})
         if c not in book:
             if c != len(book) + 1:

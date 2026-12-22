@@ -164,7 +164,12 @@
    "name": "Hebrew, Unicode/XML Leningrad Codex",
    "language": "he",
    "license": "May be viewed or copied without restriction",
-   "source": "https://www.tanach.us/Tanach.xml"
+   "source": "https://www.tanach.us/Tanach.xml",
+   "own_numbers": [
+    "exod 20:13",
+    "num 25:19",
+    "deut 5:17"
+   ]
   }
  ]
 }
