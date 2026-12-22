@@ -1,2 +1,3 @@
-* text=auto eol=lf
-*.png binary
+*.tsv -text
+**/generated/** linguist-generated=true
+docs/site.json linguist-generated=true
