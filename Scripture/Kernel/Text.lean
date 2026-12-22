@@ -33,7 +33,7 @@ structure Text where
   aligned  : Bool
   /-- Where an aligned text counts in its own way: (place of the book from 0, chapter, verse from which its numbers differ). -/
   own      : List (Nat × Nat × Nat) := []
-  /-- Verses this edition leaves out: (place of the book from 0, chapter, verse). Their places stand empty in `books`. -/
+  /-- Verses without a line of their own, left out or printed with the verse before: (place of the book from 0, chapter, verse). Their places stand empty in `books`. -/
   absent   : List (Nat × Nat × Nat) := []
   books    : List (List TextChapter)
   deriving Inhabited

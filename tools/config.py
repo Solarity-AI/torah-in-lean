@@ -48,13 +48,14 @@ def load_text(tid: str) -> list[tuple[tuple[int, int, int], str]]:
 
 
 def absent(tid: str) -> list[tuple[int, int, int]]:
-    """The verses this edition leaves out, as data/repo.json lists them."""
-    return sorted(parse_ref(x) for t in CONFIG["texts"] if t["id"] == tid for x in t.get("absent", []))
+    """The verses with no line of their own, as data/repo.json lists them: the edition leaves them out ("absent")
+    or prints them together with the verse before ("joined")."""
+    return sorted(parse_ref(x) for t in CONFIG["texts"] if t["id"] == tid for x in t.get("absent", []) + t.get("joined", []))
 
 
 def chapters(tid: str) -> dict[int, dict[int, tuple[int, list[str]]]]:
     """book -> chapter -> (opening verse, verses). Verse numbers must run without a gap, except at the
-    verses that data/repo.json lists as "absent" because the edition leaves them out; those are ""."""
+    verses that data/repo.json lists as "absent" or "joined"; those are ""."""
     out: dict[int, dict[int, tuple[int, list[str]]]] = {}
     rows = load_text(tid)
     gone = absent(tid)

@@ -35,11 +35,12 @@ function table(columns, rows) {
 }
 const many = (n, one, more) => `${n.toLocaleString("en-US")} ${n === 1 ? one : more}`;
 
-/** Why a pinned text shows nothing at a verse: it leaves the verse out, or numbers it in its own way. */
+/** Why a pinned text shows nothing at a verse: it leaves the verse out, joins it to the one before, or numbers it in its own way. */
 function missing(page, site, key) {
   const has = new Set((site.verses[key] || []).map((v) => v.text));
-  return page.texts.filter((t) => !has.has(t.id) && (t.absent || t.own_numbers)).map((t) =>
-    el("p", "meta", t.absent && t.absent.includes(key) ? `${t.name}: this edition leaves the verse out` : `${t.name}: numbers this verse in its own way`));
+  const why = (t) => (t.joined || []).includes(key) ? "this edition prints the verse together with the one before it"
+    : (t.absent || []).includes(key) ? "this edition leaves the verse out" : "numbers this verse in its own way";
+  return page.texts.filter((t) => !has.has(t.id) && (t.absent || t.joined || t.own_numbers)).map((t) => el("p", "meta", `${t.name}: ${why(t)}`));
 }
 function verses(page, site, keys) {
   const names = Object.fromEntries(site.texts.map((t) => [t.id, t]));
@@ -92,6 +93,7 @@ function start(site, page) {
     const n = site.texts.find((s) => s.id === x.id).units;
     return card(x.name, many(n, "line", "lines"), el("div", "card-body", el("p", "", `License: ${x.license}`), el("p", "", link(x.source, x.source)),
       x.own_numbers ? el("p", "", `This text counts its verses in its own way from ${x.own_numbers.join(", ")} to the end of that chapter.`) : null,
+      x.joined ? el("p", "", `This edition prints ${many(x.joined.length, "verse", "verses")} together with the verse before: ${x.joined.join(", ")}.`) : null,
       x.absent ? el("p", "", `This edition leaves out ${many(x.absent.length, "verse", "verses")}: ${x.absent.join(", ")}.`) : null,
       el("p", "muted", "The full text is pinned in the repo. This page shows only the verses the topics name.")));
   }));
