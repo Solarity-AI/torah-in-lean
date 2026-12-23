@@ -54,9 +54,9 @@ def main() -> int:
            "Lean checks this encoding, never the scripture itself.\n\n"
            f"## Proven\n\n{table(proved).replace('{up}', '../')}\n## Not proven yet\n\n{limits}\n"
            "## How to check it yourself\n\n"
-           "`bash start.sh` builds the proofs and runs every check. `python3 tools/audit.py` then prints which "
-           "axioms the claims rest on: only Lean's standard `propext`, `Classical.choice` and `Quot.sound` pass, "
-           "and `sorry`, `axiom` and `native_decide` fail the build.\n")
+           "`bash start.sh` builds the proofs and runs every check. `python3 tools/audit.py` then reads the "
+           "axioms behind every claim: only Lean's standard `propext`, `Classical.choice` and `Quot.sound` pass, "
+           "and a `sorry`, `axiom` or `native_decide` fails the check.\n")
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     if START not in readme or END not in readme:

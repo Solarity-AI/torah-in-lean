@@ -11,7 +11,7 @@ Each text is pinned: `tools/pin.py` compares its SHA-256 hash with this page and
 | data/text/jps1917.tsv | The Holy Scriptures, Jewish Publication Society, 1917, English, 5,846 verses | [Sefaria](https://www.sefaria.org/Genesis.1) | Public domain, as Sefaria marks it | f1852a0e4bdc15d59de284ff83b893b9e357d22772e37ddf91554a0d352b5b28 |
 | data/text/hebrew.tsv | Unicode/XML Leningrad Codex, Hebrew, 5,853 verses | [tanach.us](https://www.tanach.us/Tanach.xml) | [May be viewed or copied without restriction](https://www.tanach.us/License.html) | 0dd39034918943d3ccb5379c3059442088106f00b5c3ad93e08e9bdec5c04639 |
 
-- **Verse numbers.** The numbers of the 1917 text are used everywhere. The Hebrew file counts differently from Exodus 20:13, Deuteronomy 5:17 and Numbers 25:19 to the end of those chapters, so the site shows no Hebrew there. The often quoted total of 5,845 verses counts 1 fewer than the 1917 text here.
+- **Verse numbers.** The numbers of the 1917 text are used everywhere. The Hebrew file counts differently from Exodus 20:13, Deuteronomy 5:17 and Numbers 25:19 to the end of those chapters, so the site shows no Hebrew there. The total of 5,845 verses in the Masoretic sources ([Jewish Encyclopedia, Verse-Division](https://www.jewishencyclopedia.com/articles/14682-verse-division)) is 1 fewer than the 1917 text here.
 
 - **Hebrew letters.** Where the codex writes 1 word and reads another, both stand in the line as `(written) [read]`. Nothing else is changed.
 
@@ -64,5 +64,6 @@ Verse numbers are the same in the Hebrew and in both translations for every vers
 | Babylonian Talmud Bava Batra 120a | https://www.sefaria.org/Bava_Batra.120a | Shmuel: the daughters of Zelophehad could marry into any tribe; 36:6 gave them advice |
 | Babylonian Talmud Ta'anit 30b | https://www.sefaria.org/Taanit.30b | Numbers 36 read as binding only that generation; the 15th of Av, when the tribes were allowed to marry one another |
 | Rashi on Deuteronomy 21:17 | https://www.sefaria.org/Rashi_on_Deuteronomy.21.17 | The double portion as the share of 2 brothers |
+| Babylonian Talmud Bava Batra 122b–123a | https://www.sefaria.org/Bava_Batra.122b | Asks whether the double portion is 2 shares or two thirds of the whole estate, and answers 2 shares |
 | Mishnah Bekhorot 8:9 | https://www.sefaria.org/Mishnah_Bekhorot.8.9 | The double portion comes from the father's estate, not the mother's |
 | Westminster Confession of Faith 19.4 (1646) | https://www.opc.org/wcf.html (chapter 19, section 4) | A Reformed Protestant view: Israel's judicial laws ended with that state, binding others only by their general equity |

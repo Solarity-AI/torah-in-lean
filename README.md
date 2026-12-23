@@ -34,7 +34,7 @@ It builds the proofs and runs every check. `bash start.sh --serve` also shows th
 | Claim | Theorem | File | State |
 | --- | --- | --- | --- |
 | In the fixed Hebrew calendar every year from 2 on has 353, 354 or 355 days, or 383, 384 or 385 in a leap year | `year_lengths` | [TorahLean/Festivals.lean](TorahLean/Festivals.lean) | proven |
-| In the same calendar the New Year never falls on a Sunday, Wednesday or Friday, and the other festivals of Leviticus 23 have weekdays they never fall on | `festival_weekdays` | [TorahLean/Festivals.lean](TorahLean/Festivals.lean) | proven |
+| In the same calendar the New Year never falls on a Sunday, Wednesday or Friday; the Day of Atonement, the 1st day of Booths, the 1st day of Passover and the Feast of Weeks have such weekdays too | `festival_weekdays` | [TorahLean/Festivals.lean](TorahLean/Festivals.lean) | proven |
 | Maimonides' list has 248 positive and 365 negative commandments, 613 together | `maimonides_total` | [TorahLean/Commandments.lean](TorahLean/Commandments.lean) | proven |
 | Nachmanides' sum, as he states it, also comes to 248, 365 and 613, with other entries | `nachmanides_total` | [TorahLean/Commandments.lean](TorahLean/Commandments.lean) | proven |
 
@@ -44,6 +44,7 @@ It builds the proofs and runs every check. `bash start.sh --serve` also shows th
 | That the 613 titles match the 2 books | They are short labels of our own, with a verse where the book names 1, and wait for a 2nd reader | not proven |
 | Why Nachmanides counts 16 forgotten positive commandments | The printed essay on them has 17 sections; his sum is used as he states it | not proven |
 | Every item of Nachmanides' negative sum | The 7 by which the count fell short and 2 entries on idolatry are numbers in his text, not a list | not proven |
+| That the 2 rarer delays are written as the tradition writes them | Lean states them by the year lengths they prevent, 356 and 382 days; Maimonides gives the weekday and hour of the new moon (Sanctification of the New Month 7:4-5) | not proven |
 | That the fixed calendar was used in every century | Lean proves what the rules give; history says since when they were used | not proven |
 | Which school reads the text rightly | Readings are shown side by side, with no verdict | not proven |
 | That a paraphrase matches its source | Lean cannot read the source; each reading links to it and waits for a 2nd reader | not proven |
@@ -60,7 +61,7 @@ A page of its own shows who inherits by Numbers 27:8–11, Numbers 36:6–9 and 
 | Question | Reading A | Reading B |
 | --- | --- | --- |
 | The order of heirs | The verses' own list: son, daughter, brothers, father's brothers, nearest kinsman | Mishnah Bava Batra 8:2: the same, with the father before the brothers, and each son, daughter or brother standing for his line |
-| The firstborn's double portion (pi shnayim) | 2 shares: twice each other son (rabbinic, Rashi on Deut 21:17) | Two thirds of the estate, the meaning of the same phrase in Zechariah 13:8 |
+| The firstborn's double portion (pi shnayim) | 2 shares: twice each other son (rabbinic, Rashi on Deut 21:17) | Two thirds of the estate, the meaning of the same phrase in Zechariah 13:8; the Talmud asks about it and answers no (Bava Batra 122b–123a) |
 
 Other readings are noted, not encoded: Numbers 36 as binding only its own generation (Talmud Ta'anit 30b, Bava Batra 120a), a husband inheriting his wife (Mishnah Bava Batra 8:1), and Christian views of these laws (for example the Westminster Confession 19.4). Sources and links: [data/SOURCES.md](data/SOURCES.md).
 
@@ -71,13 +72,13 @@ Other readings are noted, not encoded: Numbers 36 as binding only its own genera
 | For every family, exactly 1 clause of 27:8–11 applies, in both readings | `exactly_one_class`, `applies_unique`, `heir_applies` in `TorahLean/Inheritance/Order.lean` |
 | The 2 orders agree except when the father is alive and there are no children; then the Mishnah names the father | `readings_agree`, `readings_differ` in the same file |
 | A son comes first; a daughter inherits only without a son; brothers only without children | `sons_first`, `daughters_only_without_sons`, `brothers_only_without_children` |
-| The shares always add up to exactly the whole estate, for any number of heirs, in both double-portion readings | `distribute_sound` in `TorahLean/Inheritance/Shares.lean` |
+| The shares add up to exactly the whole estate, for any number of heirs, in both double-portion readings, with the 1 assumption below | `distribute_sound` in `TorahLean/Inheritance/Shares.lean` |
 | Under the 2-shares reading the firstborn gets exactly twice each brother; the 2 readings agree exactly when there are at most 2 sons | `firstborn_twice`, `double_readings_agree_iff`, `firstbornFrac_matches` |
 | The double portion goes to the son born first, whichever wife is loved (Deut 21:16) | `double_ignores_favour`, `firstOf_least`, `deut21_16_rules_out_favour` |
 | If every heiress marries within her father's tribe, land stays in its tribe over any number of generations; without the rule 1 marriage moves it | `tribe_kept`, `without_rule_land_moves` in `TorahLean/Inheritance/Tribes.lean` |
 | Every cited verse is in the pinned text | `citations_exist`, `verse_count` in `TorahLean/Text/Citations.lean` |
 | 11 worked cases, among them the daughters of Zelophehad | `TorahLean/Inheritance/Examples.lean` |
-| Every case where the encoded readings differ | `results/differences.csv`, made by `lake exe export differences` |
+| Where the encoded readings differ: the order for every family, the double portion for 3 to 12 sons | `results/differences.csv`, made by `lake exe export differences` |
 
 30 theorems and 11 checked examples. No `sorry`, no `native_decide`, no axioms.
 

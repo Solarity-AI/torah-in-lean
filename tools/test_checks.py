@@ -103,6 +103,12 @@ class Files(unittest.TestCase):
         self.change(self.topic(), '"url": "https://', '"url": "http://')
         self.assertEqual(self.check("tools/check_readings.py"), 1)
 
+    def test_rules_that_fit_together_need_2_rules(self):
+        self.change(self.dir / "data/claims.json", '"claim": "', '"claim": "The rules of a reading can be followed together. ')
+        for f in (self.dir / "data/readings").glob("*.jsonl"):
+            f.write_text(re.sub(r'"rules": \[.*?\], "check"', '"rules": [], "check"', f.read_text(encoding="utf-8")), encoding="utf-8")
+        self.assertEqual(self.check("tools/check_readings.py"), 1)
+
     def test_a_judging_phrase_fails(self):
         self.assertEqual(self.check("tools/lint_words.py"), 0)
         (self.dir / "note.md").write_text(f"There is an error in the {CONFIG['scripture_names'][0]}.\n", encoding="utf-8")

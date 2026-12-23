@@ -5,7 +5,8 @@
 import Scripture.Calendar.Easter
 import Scripture.Calendar.Hebrew
 /-!
-  The festivals of Leviticus 23 in the fixed Hebrew calendar, for every year from 2 on.
+  5 festival days of Leviticus 23 in the fixed Hebrew calendar, for every year from 2 on: the New Year, the Day
+  of Atonement, the 1st day of Booths, the 1st day of Passover and the Feast of Weeks.
   The proofs about the calendar are in `Scripture/Calendar/Hebrew.lean`; this file reads them for the festivals.
 -/
 namespace TorahLean

@@ -12,8 +12,8 @@ import TorahLean.Inheritance.Order
     - `twoShares`: twice the share of each other son (the rabbinic reading, for example
       Rashi on Deuteronomy 21:17): with n sons, the firstborn gets 2 parts of n + 1.
     - `twoThirds`: two thirds of the estate, the meaning the same phrase has in Zechariah 13:8
-      ("Two parts therein shall be cut off and die; But the third shall be left therein"),
-      a reading some modern scholars give.
+      ("Two parts therein shall be cut off and die; But the third shall be left therein").
+      The Talmud (Bava Batra 122b-123a) asks whether Deuteronomy means this, and answers no.
   * Deuteronomy 21:16: the father "may not make the son of the beloved the first-born before
     the son of the hated, who is the first-born".
 
@@ -100,8 +100,9 @@ theorem sonsShares_sound (d : Double) (fb : Bool) (n : Nat) (hn : n > 0) :
 
 /-- Theorem 3: whenever the named class has a member, the shares add up to exactly the whole estate.
     For every class but the nearest kinsman, the order itself guarantees a member (`heir_present`);
-    for the kinsman of 27:11 it is the model's 1 assumption, `f.kinsmen > 0`. -/
-theorem distribute_sound (r : Reading) (d : Double) (f : Family) (hk : f.kinsmen > 0) :
+    for the kinsman of 27:11 it is the model's 1 assumption: when he is named, `f.kinsmen > 0`. -/
+theorem distribute_sound (r : Reading) (d : Double) (f : Family)
+    (hk : heir r f = .kinsman → f.kinsmen > 0) :
     (distribute r d f).sound := by
   have hp := heir_present r f
   unfold distribute
@@ -111,7 +112,7 @@ theorem distribute_sound (r : Reading) (d : Double) (f : Family) (hk : f.kinsmen
   | father => exact ⟨Nat.one_pos, rfl⟩
   | brothers => simp only [h, Family.count] at hp ⊢; exact equal_sound _ _ (hp (by decide))
   | fathersBrothers => simp only [h, Family.count] at hp ⊢; exact equal_sound _ _ (hp (by decide))
-  | kinsman => exact equal_sound _ _ hk
+  | kinsman => exact equal_sound _ _ (hk h)
 
 /-- The firstborn's fraction of the estate, reduced, under each reading (n sons, n ≥ 1). -/
 def firstbornFrac : Double → Nat → Nat × Nat
