@@ -68,7 +68,7 @@ def topic : Topic where
   readings := readings
   tensions := tensions
 
-/-- Every cited verse exists, every reading can be followed, every tension names
+/-- Every cited verse exists, no 2 typed rules of a reading clash, every tension names
     2 readings of the topic, and each of the {len(SCHOOLS)} schools is present. -/
 theorem topic_ok : topic.ok canon {len(SCHOOLS)} = true := by decide +kernel
 

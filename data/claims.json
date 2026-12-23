@@ -7,7 +7,7 @@
       "headline": true
     },
     {
-      "claim": "In the same calendar the New Year never falls on a Sunday, Wednesday or Friday, and the other festivals of Leviticus 23 have weekdays they never fall on",
+      "claim": "In the same calendar the New Year never falls on a Sunday, Wednesday or Friday; the Day of Atonement, the 1st day of Booths, the 1st day of Passover and the Feast of Weeks have such weekdays too",
       "theorem": "TorahLean.festival_weekdays",
       "file": "TorahLean/Festivals.lean",
       "headline": true
@@ -35,7 +35,7 @@
       "file": "TorahLean/Commandments.lean"
     },
     {
-      "claim": "Nachmanides keeps 222 of the 248 and 343 of the 365 numbered entries",
+      "claim": "Nachmanides takes out 26 of the 248 and 22 of the 365 entries by number, which leaves 222 and 343; the 9 more he takes away without a number leave 334 negative ones",
       "theorem": "TorahLean.kept_entries",
       "file": "TorahLean/Commandments.lean"
     },
@@ -45,8 +45,8 @@
       "file": "TorahLean/Commandments.lean"
     },
     {
-      "claim": "The pinned English text has 5 books and 5,846 verses",
-      "theorem": "TorahLean.canon_verses",
+      "claim": "The pinned English text has 5,846 verses",
+      "theorem": "TorahLean.textJps1917_count",
       "file": "TorahLean/generated/Texts.lean"
     },
     {
@@ -55,7 +55,7 @@
       "file": "TorahLean/generated/Texts.lean"
     },
     {
-      "claim": "Every verse a reading cites exists, every reading's rules can be followed together, and all 3 schools are present in each of the 7 topics",
+      "claim": "Every verse a reading cites exists, the typed rules of a reading never clash (4 of the 47 readings have 2 or more), and all 3 schools are present in each of the 7 topics",
       "theorem": "TorahLean.topics_ok",
       "file": "TorahLean/generated/Topics.lean"
     },
@@ -65,7 +65,7 @@
       "file": "TorahLean/Inheritance/Order.lean"
     },
     {
-      "claim": "The shares always add up to the whole estate, in both readings of the double portion",
+      "claim": "The shares add up to the whole estate, in both readings of the double portion, if a nearest kinsman exists whenever the order reaches him",
       "theorem": "TorahLean.Inheritance.distribute_sound",
       "file": "TorahLean/Inheritance/Shares.lean"
     },
@@ -91,6 +91,10 @@
     {
       "claim": "Every item of Nachmanides' negative sum",
       "why": "The 7 by which the count fell short and 2 entries on idolatry are numbers in his text, not a list"
+    },
+    {
+      "claim": "That the 2 rarer delays are written as the tradition writes them",
+      "why": "Lean states them by the year lengths they prevent, 356 and 382 days; Maimonides gives the weekday and hour of the new moon (Sanctification of the New Month 7:4-5)"
     },
     {
       "claim": "That the fixed calendar was used in every century",

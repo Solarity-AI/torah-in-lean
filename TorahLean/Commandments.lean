@@ -64,7 +64,7 @@ def positiveSteps : List Step := [
   ⟨"Entries of Maimonides he does not count", false, positiveRemoved.length⟩,
   ⟨"Commandments Maimonides left out, as he counts them", true, 16⟩,
   ⟨"Commandments he counts apart from others", true, positiveSplit.length⟩,
-  ⟨"The question put to the Urim and Thummim, or the ruling of a priest who drank wine: he leaves open which", true, 1⟩]
+  ⟨"The question put to the Urim and Thummim, or the rule that one who drank wine gives no ruling: he leaves open which", true, 1⟩]
 
 /-- His sum of the negative commandments, as he states it. -/
 def negativeSteps : List Step := [
@@ -80,9 +80,11 @@ theorem nachmanides_total :
     total 248 positiveSteps = 248 ∧ total 365 negativeSteps = 365 ∧
     total 248 positiveSteps + total 365 negativeSteps = 613 := by decide +kernel
 
-/-- The 2 lists differ: he keeps 222 of the 248 and 343 of the 365. -/
+/-- The 2 lists differ: the numbers he takes out leave 222 of the 248 and 343 of the 365. With the 9 more
+    that his sum takes away without a number, 334 negative ones are left (the first 3 `negativeSteps`). -/
 theorem kept_entries :
     (positive.filter fun c => !positiveRemoved.contains c.number).length = 222 ∧
-    (negative.filter fun c => !negativeRemoved.contains c.number).length = 343 := by decide +kernel
+    (negative.filter fun c => !negativeRemoved.contains c.number).length = 343 ∧
+    total 365 (negativeSteps.take 3) = 343 - 9 := by decide +kernel
 
 end TorahLean

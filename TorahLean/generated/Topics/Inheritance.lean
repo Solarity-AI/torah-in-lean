@@ -51,7 +51,7 @@ def readings : List Reading := [
 
 def tensions : List Tension := [
   ⟨"inheritance-advice-or-command", 2, 5, "Shmuel reads the words on marrying within the tribe as advice to the daughters of Zelophehad, while Nachmanides reads the passage as a command for the generation that divided the Land.", [], .open⟩,
-  ⟨"inheritance-can-a-father-vary-it", 3, 6, "Maimonides states without exception that no stipulation changes the order of heirs, while Nachmanides lets the instructions of a father stand when the firstborn has already died.", [], .open⟩]
+  ⟨"inheritance-can-a-father-vary-it", 3, 6, "Maimonides states that no stipulation changes the order of heirs, while Nachmanides lets the instructions of a father stand when the firstborn has already died.", [], .open⟩]
 
 def topic : Topic where
   id := "inheritance"
@@ -61,7 +61,7 @@ def topic : Topic where
   readings := readings
   tensions := tensions
 
-/-- Every cited verse exists, every reading can be followed, every tension names
+/-- Every cited verse exists, no 2 typed rules of a reading clash, every tension names
     2 readings of the topic, and each of the 3 schools is present. -/
 theorem topic_ok : topic.ok canon 3 = true := by decide +kernel
 

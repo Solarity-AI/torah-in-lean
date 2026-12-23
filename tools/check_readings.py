@@ -11,7 +11,7 @@ messages and checks what Lean does not see (links, sentence counts, unique ids).
 import re
 import sys
 
-from config import CONFIG, READINGS, SCHOOLS, chapters, load_topic, parse_ref
+from config import CONFIG, READINGS, ROOT, SCHOOLS, chapters, load_topic, parse_ref
 
 VALUES = {"required", "recommended", "permitted", "discouraged", "forbidden"}
 KINDS = {"context", "specific", "condition", "harmony", "preference"}
@@ -45,7 +45,8 @@ def main() -> int:
             err(where, f"{ref} is not a verse")
 
     seen: set[str] = set()
-    total = 0
+    total = pairs = 0
+    claims = (ROOT / "data/claims.json").read_text(encoding="utf-8")
     topics = [t if isinstance(t, str) else t["id"] for t in CONFIG["topics"]]
     extra = {p.stem for p in READINGS.glob("*.jsonl")} - set(topics)
     if extra:
@@ -80,6 +81,7 @@ def main() -> int:
                         err(where, "a resolution needs a kind, a reading of this topic and a note")
                 continue
             total += 1
+            pairs += len(r["rules"]) > 1
             if not r["verses"]:
                 err(where, "cites no verse")
             for v in r["verses"]:
@@ -98,6 +100,9 @@ def main() -> int:
             for x in r["rules"]:
                 if set(x) != {"who", "act", "value", "conds"} or x["value"] not in VALUES:
                     err(where, "a rule needs who, act, value and conds")
+    # 1 rule cannot clash with itself: without a 2nd one Lean has compared nothing
+    if not pairs and re.search(r"(?:rules?|readings?) can (?:all )?be followed|rules .*clash", claims):
+        err("data/claims.json", "says the rules of a reading fit together, but no reading has 2 typed rules")
     if total < CONFIG["min_readings"]:
         err("data/readings", f"{total} readings, at least {CONFIG['min_readings']} needed")
     for e in errors:

@@ -56,7 +56,7 @@ def thursdayEpoch : Nat := 1948439
 /-- The most used list of leap years, with the Friday epoch. -/
 def tabular : Cal := islamic fridayEpoch 3
 
-/-- The 4 lists of leap years in use: they agree on 7 of the 11 and differ in the rest. -/
+/-- The 4 lists of 11 leap years in use: the years 2, 5, 13, 21 and 24 are in all 4, the other 6 differ. -/
 theorem leap_lists :
     ((List.range' 1 30).filter (Islamic.leap 4)) = [2, 5, 7, 10, 13, 15, 18, 21, 24, 26, 29] ∧
     ((List.range' 1 30).filter (Islamic.leap 3)) = [2, 5, 7, 10, 13, 16, 18, 21, 24, 26, 29] ∧
