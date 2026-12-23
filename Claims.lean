@@ -13,7 +13,7 @@ import TorahLean
 #print axioms TorahLean.maimonides_negative
 #print axioms TorahLean.kept_entries
 #print axioms TorahLean.commandment_verses_exist
-#print axioms TorahLean.canon_verses
+#print axioms TorahLean.textJps1917_count
 #print axioms TorahLean.textHebrew_matches
 #print axioms TorahLean.topics_ok
 #print axioms TorahLean.Inheritance.exactly_one_class

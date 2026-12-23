@@ -17,7 +17,7 @@ Lean 4 checks every claim in the 1st table when `lake build` runs. Lean checks t
 | The same holds for its 365 negative entries | `maimonides_negative` | [TorahLean/Commandments.lean](../TorahLean/Commandments.lean) | proven |
 | Nachmanides takes out 26 of the 248 and 22 of the 365 entries by number, which leaves 222 and 343; the 9 more he takes away without a number leave 334 negative ones | `kept_entries` | [TorahLean/Commandments.lean](../TorahLean/Commandments.lean) | proven |
 | Every verse the 2 lists name exists in the pinned text | `commandment_verses_exist` | [TorahLean/Commandments.lean](../TorahLean/Commandments.lean) | proven |
-| The pinned English text has 5 books and 5,846 verses | `canon_verses` | [TorahLean/generated/Texts.lean](../TorahLean/generated/Texts.lean) | proven |
+| The pinned English text has 5,846 verses | `textJps1917_count` | [TorahLean/generated/Texts.lean](../TorahLean/generated/Texts.lean) | proven |
 | The Hebrew text has the same chapters, and counts its verses in another way in exactly 3 of them: Exodus 20, Numbers 25 and Deuteronomy 5 | `textHebrew_matches` | [TorahLean/generated/Texts.lean](../TorahLean/generated/Texts.lean) | proven |
 | Every verse a reading cites exists, the typed rules of a reading never clash (4 of the 47 readings have 2 or more), and all 3 schools are present in each of the 7 topics | `topics_ok` | [TorahLean/generated/Topics.lean](../TorahLean/generated/Topics.lean) | proven |
 | For every family exactly 1 class of heirs of Numbers 27:8–11 applies, in both readings of the order | `Inheritance.exactly_one_class` | [TorahLean/Inheritance/Order.lean](../TorahLean/Inheritance/Order.lean) | proven |

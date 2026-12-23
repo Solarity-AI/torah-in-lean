@@ -45,8 +45,8 @@
       "file": "TorahLean/Commandments.lean"
     },
     {
-      "claim": "The pinned English text has 5 books and 5,846 verses",
-      "theorem": "TorahLean.canon_verses",
+      "claim": "The pinned English text has 5,846 verses",
+      "theorem": "TorahLean.textJps1917_count",
       "file": "TorahLean/generated/Texts.lean"
     },
     {
