@@ -2,11 +2,11 @@
 
 # Torah in Lean
 
+**Live demo:** https://solarity-ai.github.io/torah-in-lean/
+
 <!-- solarity-loc:start -->
 ![~1,600 lines of code](.github/badges/lines-of-code.svg)
 <!-- solarity-loc:end -->
-
-**Live site: https://solarity-ai.github.io/torah-in-lean/**
 
 The Torah in Hebrew and English, pinned unchanged, with facts that Lean 4 (a proof language in which a machine checks every step) proves about its festival calendar, its 613 counted commandments and its inheritance law. Beside them, 47 cited readings from rabbinic sources, Maimonides and Nachmanides on 7 topics.
 
@@ -31,22 +31,22 @@ It builds the proofs and runs every check. `bash start.sh --serve` also shows th
 ## What is proven, and what is not
 
 <!-- claims:start -->
-| Claim | Theorem | File |
-| --- | --- | --- |
-| In the fixed Hebrew calendar every year from 2 on has 353, 354 or 355 days, or 383, 384 or 385 in a leap year | `year_lengths` | [TorahLean/Festivals.lean](TorahLean/Festivals.lean) |
-| In the same calendar the New Year never falls on a Sunday, Wednesday or Friday, and the other festivals of Leviticus 23 have weekdays they never fall on | `festival_weekdays` | [TorahLean/Festivals.lean](TorahLean/Festivals.lean) |
-| Maimonides' list has 248 positive and 365 negative commandments, 613 together | `maimonides_total` | [TorahLean/Commandments.lean](TorahLean/Commandments.lean) |
-| Nachmanides' sum, as he states it, also comes to 248, 365 and 613, with other entries | `nachmanides_total` | [TorahLean/Commandments.lean](TorahLean/Commandments.lean) |
+| Claim | Theorem | File | State |
+| --- | --- | --- | --- |
+| In the fixed Hebrew calendar every year from 2 on has 353, 354 or 355 days, or 383, 384 or 385 in a leap year | `year_lengths` | [TorahLean/Festivals.lean](TorahLean/Festivals.lean) | proven |
+| In the same calendar the New Year never falls on a Sunday, Wednesday or Friday, and the other festivals of Leviticus 23 have weekdays they never fall on | `festival_weekdays` | [TorahLean/Festivals.lean](TorahLean/Festivals.lean) | proven |
+| Maimonides' list has 248 positive and 365 negative commandments, 613 together | `maimonides_total` | [TorahLean/Commandments.lean](TorahLean/Commandments.lean) | proven |
+| Nachmanides' sum, as he states it, also comes to 248, 365 and 613, with other entries | `nachmanides_total` | [TorahLean/Commandments.lean](TorahLean/Commandments.lean) | proven |
 
-| Not proven | Why |
-| --- | --- |
-| Which list of the 613 is right | Both are shown; Lean checks the counting only |
-| That the 613 titles match the 2 books | They are short labels of our own, with a verse where the book names 1, and wait for a 2nd reader |
-| Why Nachmanides counts 16 forgotten positive commandments | The printed essay on them has 17 sections; his sum is used as he states it |
-| Every item of Nachmanides' negative sum | The 7 by which the count fell short and 2 entries on idolatry are numbers in his text, not a list |
-| That the fixed calendar was used in every century | Lean proves what the rules give; history says since when they were used |
-| Which school reads the text rightly | Readings are shown side by side, with no verdict |
-| That a paraphrase matches its source | Lean cannot read the source; each reading links to it and waits for a 2nd reader |
+| Claim | Why | State |
+| --- | --- | --- |
+| Which list of the 613 is right | Both are shown; Lean checks the counting only | not proven |
+| That the 613 titles match the 2 books | They are short labels of our own, with a verse where the book names 1, and wait for a 2nd reader | not proven |
+| Why Nachmanides counts 16 forgotten positive commandments | The printed essay on them has 17 sections; his sum is used as he states it | not proven |
+| Every item of Nachmanides' negative sum | The 7 by which the count fell short and 2 entries on idolatry are numbers in his text, not a list | not proven |
+| That the fixed calendar was used in every century | Lean proves what the rules give; history says since when they were used | not proven |
+| Which school reads the text rightly | Readings are shown side by side, with no verdict | not proven |
+| That a paraphrase matches its source | Lean cannot read the source; each reading links to it and waits for a 2nd reader | not proven |
 
 All 14 claims with their proofs: [docs/what-is-proven.md](docs/what-is-proven.md).
 <!-- claims:end -->

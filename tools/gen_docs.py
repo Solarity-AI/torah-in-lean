@@ -43,16 +43,16 @@ def main() -> int:
             f"import {LIB}\n" + "".join(f"#print axioms {c['theorem']}\n" for c in proved))
 
     def table(rows):
-        return "| Claim | Theorem | File |\n| --- | --- | --- |\n" + "".join(
-            f"| {cell(c['claim'])} | `{c['theorem'].removeprefix(LIB + '.')}` | [{c['file']}]({{up}}{c['file']}) |\n"
+        return "| Claim | Theorem | File | State |\n| --- | --- | --- | --- |\n" + "".join(
+            f"| {cell(c['claim'])} | `{c['theorem'].removeprefix(LIB + '.')}` | [{c['file']}]({{up}}{c['file']}) | proven |\n"
             for c in rows)
 
-    limits = "| Not proven | Why |\n| --- | --- |\n" + "".join(
-        f"| {cell(c['claim'])} | {cell(c['why'])} |\n" for c in unproved)
+    limits = "| Claim | Why | State |\n| --- | --- | --- |\n" + "".join(
+        f"| {cell(c['claim'])} | {cell(c['why'])} | not proven |\n" for c in unproved)
     doc = (f"{MD}\n# What is proven, and what is not\n\n"
            f"Lean 4 checks every claim in the 1st table when `lake build` runs. "
            "Lean checks this encoding, never the scripture itself.\n\n"
-           f"## Proven\n\n{table(proved).replace('{up}', '../')}\n## Not proven\n\n{limits}\n"
+           f"## Proven\n\n{table(proved).replace('{up}', '../')}\n## Not proven yet\n\n{limits}\n"
            "## How to check it yourself\n\n"
            "`bash start.sh` builds the proofs and runs every check. `python3 tools/audit.py` then prints which "
            "axioms the claims rest on: only Lean's standard `propext`, `Classical.choice` and `Quot.sound` pass, "
